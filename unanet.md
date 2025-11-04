@@ -72,3 +72,5 @@ Nov. 4
 	- MECADEMIC (Meca500)
 	- AUBO (Aubo i3)
 	- Universal Robot (UR7e)
+- Attended a meeting for AI Implementation on Planate's Services in IT with Sir Marvin, Ma'am Jony, Sir Kenneth, and Sir Kendrick
+- Attended a meeting for AI Implementation on Planate's Services (Toolbox Meeting) with Sir Rogene, Ma'am Jony, Sir Kenneth, and Sir Kendrick 

@@ -15,7 +15,7 @@
               "state": {
                 "file": "LLM Course.canvas",
                 "viewState": {
-                  "x": 710.6785873594237,
+                  "x": 645.4517011150884,
                   "y": 1320.761553780499,
                   "zoom": 0.1158352800955376
                 }
@@ -55,7 +55,8 @@
               "title": "unanet"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -203,11 +204,11 @@
       "bases:Create new base": false
     }
   },
-  "active": "d7bae7cb81726382",
+  "active": "886d00242c8ca110",
   "lastOpenFiles": [
-    "Untitled.base",
     "LLM Course.canvas",
     "unanet.md",
+    "Untitled.base",
     "Downdraft.canvas",
     "Welcome.md",
     "Untitled.md",
