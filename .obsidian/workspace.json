@@ -1,0 +1,230 @@
+{
+  "main": {
+    "id": "c61a7ce6c3cf55cc",
+    "type": "split",
+    "children": [
+      {
+        "id": "ee83c7115860c1bb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d7bae7cb81726382",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "LLM Course.canvas",
+                "viewState": {
+                  "x": 710.6785873594237,
+                  "y": 1320.761553780499,
+                  "zoom": 0.1158352800955376
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "LLM Course"
+            }
+          },
+          {
+            "id": "6ec6a7215382326a",
+            "type": "leaf",
+            "state": {
+              "type": "canvas",
+              "state": {
+                "file": "Downdraft.canvas",
+                "viewState": {
+                  "x": 1093.8578623971605,
+                  "y": 1329.3579626066162,
+                  "zoom": -0.504397778378592
+                }
+              },
+              "icon": "lucide-layout-dashboard",
+              "title": "Downdraft"
+            }
+          },
+          {
+            "id": "886d00242c8ca110",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "unanet.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "unanet"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2a00920c26bbc05f",
+    "type": "split",
+    "children": [
+      {
+        "id": "355225180253ef45",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2c6243276f4afc6b",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "e9f30a21c8204819",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "bdd4a876b3a84f44",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "740b6a48140b15c9",
+    "type": "split",
+    "children": [
+      {
+        "id": "eaa3ded64237e12d",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2767f14e206b95b6",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "LLM Course.canvas",
+                "collapseAll": true,
+                "extraContext": true,
+                "sortOrder": "alphabetical",
+                "showSearch": true,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": false
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for LLM Course"
+            }
+          },
+          {
+            "id": "8cfc9cc0a66b42be",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Tasks.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Tasks"
+            }
+          },
+          {
+            "id": "0d3b49854e5c0f3d",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "76e04a6426dde96c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "LLM Course.canvas",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of LLM Course"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "d7bae7cb81726382",
+  "lastOpenFiles": [
+    "Untitled.base",
+    "LLM Course.canvas",
+    "unanet.md",
+    "Downdraft.canvas",
+    "Welcome.md",
+    "Untitled.md",
+    "Object Detection Models.md",
+    "Tasks.md",
+    "OCR.md",
+    "NLP.md",
+    "Making Environment in Ubuntu.md",
+    "Keys.md",
+    "Finetune object detection model for postage stamps (experiment on CNN, Vision Transformers, and VLM).md",
+    "Detection of bulky objects.md",
+    "Pasted image 20251104095102.png",
+    "Pasted image 20251024095421.png",
+    "create a link.md",
+    "[bulky.md",
+    "bulky object.md",
+    "Tasks (added).md",
+    "desktop.ini"
+  ]
+}

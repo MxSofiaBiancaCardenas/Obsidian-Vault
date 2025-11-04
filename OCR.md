@@ -1,0 +1,7 @@
+- Connect to the camera (Oak Max)
+- Run inference sa PaddleOCR
+- Make your own local DB (PostgreSQL + Pgadmin)
+- Put PaddleOCR output -> Local DB
+- Extract data
+- Put it in label studio
+- Data Annotation
