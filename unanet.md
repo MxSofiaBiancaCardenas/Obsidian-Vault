@@ -67,10 +67,22 @@ Nov. 3
 - Attended a meeting for Possible AI Implementation on Planate's Services with Ma'am Caryll, Ma'am Roma, Ma'am Jony, and Sir Kendrick
 
 Nov. 4
-- Continued learning LLM in Udemy (Building an OpenAI Call from Scratch, LLM Engineering Building Blocks: Models, Tools & Technologies, From Chat Completions API to LLM Engineer, Frontier Models: OpenAI GPT, Claude, Gemini & Grok Compared, Open-Source LLMs, HTTP Endpoints vs OpenAI Python Client, command line, git and github, technical foundations, Using the OpenAI Python Client with Multiple LLM Providers, Understanding LLM Types)
+- Continued learning LLM in Udemy 
+- Completed lessons: Building an OpenAI Call from Scratch; LLM Engineering Building Blocks; From Chat Completions API to LLM Engineer; Frontier Models: OpenAI GPT, Claude, Gemini & Grok Compared; Open-Source LLMs;HTTP Endpoints vs OpenAI Python Client; command line; git and github; technical foundations; Using the OpenAI Python Client with Multiple LLM Providers; Understanding LLM Types
 - Research for existing robot arms that are trainable
 	- MECADEMIC (Meca500)
 	- AUBO (Aubo i3)
 	- Universal Robot (UR7e)
 - Attended a meeting for AI Implementation on Planate's Services in IT with Sir Marvin, Ma'am Jony, Sir Kenneth, and Sir Kendrick
 - Attended a meeting for AI Implementation on Planate's Services (Toolbox Meeting) with Sir Rogene, Ma'am Jony, Sir Kenneth, and Sir Kendrick 
+
+Nov. 5
+- Continued learning LLM in Udemy 
+- Completed lessons for week 1: Frontier Models and their strengths and pitfalls; Testing ChatGPT-5 and frontier LLMs through the web UI; Testing Claude, Gemini, Grok & DeepSeek with ChatGPT Deep Research; Deep Research, Claude Code, and Agent Mode; Frontier Models Showdown; Understanding Transformers; From LSTMs to Transformers; Parameters in GPT, Llama, & DeepSeek; What are tokens?; How GPT breaks down text into token; Tokenizing with tiktoken; Context windows, API costs, and token limits in LLMs; Building a sales brochure generator with OpenAI chat completions API; Building JSON prompts & using OpenAI chat completions API; Chaining GPT calls; Building a brochure generator with GPT-4 and streaming results; Business applications, challenges, & building your AI tutor
+- Tried week 1 exercise in LLM course in Udemy
+- Completed lessons for week 2: Connecting to multiple frontier models with APIs; Testing GPT-5 models; Testing Claude, GPT-5, Gemini & DeepSeek; LangChain vs LiteLLM; Building multi-model conversations with OpenAI & Claude; Building data science UIs with Gradio
+
+Nov. 6
+- Continued learning LLM in Udemy
+- Completed Lessons for week 2: Building gradio interface with callbacks and sharing, Building gradio interfaces with authentication and GPT integration; Python generators; Markdown responses and streaming with Gradio and OpenAI; Building multi-model gradio UIs with GPT & Claude streaming; Building Chat UIs with gradio; Building a streaming chatbot with gradio and openai api; System prompts, multi-shot prompting, and RAG; How LLM calling really works; Common use cases for LLM tools and agentic AI workflows; Building an airline AI assistant tool calling in OpenAI & Gradio; Handling multiple tool calls with OpenAI & Gradio; Building tool calling with SQLite database integration; Intro to Agentic AI & building multi-tool workflows; How Gradio works; Running multimodal AI assistant with gradio & tools
+- Attended a meeting with Universal Robots for inquiry of their collaborative robots (with Sir Kendrick)

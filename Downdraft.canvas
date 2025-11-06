@@ -24,7 +24,7 @@
 		{"id":"a0d7a88eea81267e","type":"text","text":"https://www.samindustryrobot.com/product/Hot-Sale-4-Axis-Robotic-Arm-Industrial-Robot-Used-for-Pick-and-Place","x":665,"y":117,"width":250,"height":50},
 		{"id":"f15c32dedb4cca50","type":"text","text":"Universal Robot","x":365,"y":720,"width":250,"height":60},
 		{"id":"0d784819ad61791b","type":"text","text":"Standard order includes\n- UR3e robotic arm\n- control box\n- teach pendant (touch screen device that contains their software Polyscope)\n- power cable\n- cable b/w arm and control box\n- documentation","x":445,"y":880,"width":595,"height":240},
-		{"id":"b46c880f69d00a96","type":"text","text":"contacted","x":705,"y":720,"width":250,"height":60},
+		{"id":"b46c880f69d00a96","type":"text","text":"[contacted](obsidian://open?vault=Obsidian%20Vault&file=UR)","x":705,"y":720,"width":250,"height":60},
 		{"id":"0d8f8e74f0e8eb8a","type":"text","text":"- 500mm reachability\n- can be controlled using their own software called PolyscopeX or through other platforms as they provide libraries in diff languages (.NET (C# or VB), Python, LabView or Matlab)\n- has UR studio wherein user can build and simulate their automation setup for visualization\n- can be integrated with AI; they offer AI accelerator which can be used for computer vision and motion capabilities\n- can be trained using ROS and Unity3D","x":445,"y":1140,"width":595,"height":280},
 		{"id":"02fd195045f30f72","type":"text","text":"[UR3e](https://www.universal-robots.com/products/ur3e/) (their smallest robot arm/cobot)","x":405,"y":800,"width":250,"height":60},
 		{"id":"5f83fbe3dffa12e2","type":"text","text":"Yaskawa","x":365,"y":1480,"width":250,"height":60},
@@ -40,8 +40,11 @@
 		{"id":"16c3c6e3517440d0","type":"text","text":"[Aubo i3](https://aubo-usa.com/aubo-i3/)\n[Aubo i3 china](https://www.aubo-cobot.com/public/i5product3?CPID=i3)","x":1070,"y":-177,"width":170,"height":60},
 		{"id":"14641ecb9fef0dd4","type":"text","text":"- china (also have us distributor)\n- 625 mm max reach, 3kg max payload\n- 6 axis dof\n- open SDK that provides libraries for lua, python, C, C++, C#\n- supports ROS, linux, windows\n- available in RoboDK online library","x":1100,"y":-80,"width":520,"height":197},
 		{"id":"efb929ffa4c2b5e7","type":"text","text":"contacted","x":1300,"y":-177,"width":120,"height":60},
-		{"id":"98c50f7185d4c414","x":1080,"y":800,"width":250,"height":60,"type":"text","text":"[UR7e](https://www.universal-robots.com/products/ur7e/)"},
-		{"id":"585a9890cb201c07","type":"text","text":"- 850mm reachability","x":1095,"y":900,"width":220,"height":50}
+		{"id":"98c50f7185d4c414","type":"text","text":"[UR7e](https://www.universal-robots.com/products/ur7e/)","x":1080,"y":800,"width":250,"height":60},
+		{"id":"585a9890cb201c07","type":"text","text":"- 850mm reachability","x":1095,"y":900,"width":220,"height":50},
+		{"id":"22b8289cb14b2833","type":"text","text":"[it's AI accelerator is built with NVIDIA](https://www.nvidia.com/en-us/customer-stories/universal-robots-accelerates-cobot-development-with-nvidia/)\n\nAt its core, the Universal Robots AI Accelerator benefits from:\n- [NVIDIA Isaac Manipulator](https://developer.nvidia.com/isaac/manipulator) for advanced perception and motion planning, including NVIDIA cuMotion, FoundationPose, and FoundationStereo \n- [NVIDIA Isaac Transport for ROS](https://nvidia-isaac-ros.github.io/concepts/nitros/index.html) (NITROS) for acceleration in ROS 2.0 environments\n- NVIDIA Jetson AGX Orin™ for low-latency, high-accuracy edge AI without cloud dependencies\n- PolyScope X with API-first development strategy and full ROS 2.0 support","x":1315,"y":1020,"width":532,"height":340},
+		{"id":"60db2cd9edaaf6f3","type":"file","file":"Pasted image 20251106091527.png","x":1315,"y":1420,"width":569,"height":320},
+		{"id":"153a23b196f7a2af","type":"text","text":"has library in robodk","x":1331,"y":950,"width":250,"height":60}
 	],
 	"edges":[
 		{"id":"f56b2f3a97c0e7a4","fromNode":"1d40dcd477e52c29","fromSide":"right","toNode":"30d3950dd72d5af8","toSide":"left"},
@@ -86,6 +89,9 @@
 		{"id":"c6c174a0150148df","fromNode":"98c50f7185d4c414","fromSide":"bottom","toNode":"585a9890cb201c07","toSide":"left","toEnd":"none"},
 		{"id":"ab4daecc88765057","fromNode":"f15c32dedb4cca50","fromSide":"bottom","toNode":"98c50f7185d4c414","toSide":"left","toEnd":"none"},
 		{"id":"1b6608ab61c43b38","fromNode":"98c50f7185d4c414","fromSide":"bottom","toNode":"0d784819ad61791b","toSide":"right","toEnd":"none"},
-		{"id":"2c84bc47eb342277","fromNode":"98c50f7185d4c414","fromSide":"bottom","toNode":"0d8f8e74f0e8eb8a","toSide":"right","toEnd":"none"}
+		{"id":"2c84bc47eb342277","fromNode":"98c50f7185d4c414","fromSide":"bottom","toNode":"0d8f8e74f0e8eb8a","toSide":"right","toEnd":"none"},
+		{"id":"8a9182977f0d110d","fromNode":"f15c32dedb4cca50","fromSide":"bottom","toNode":"22b8289cb14b2833","toSide":"left","toEnd":"none"},
+		{"id":"53323f5c7846438b","fromNode":"f15c32dedb4cca50","fromSide":"bottom","toNode":"60db2cd9edaaf6f3","toSide":"left","toEnd":"none"},
+		{"id":"6355e30c6db8b413","fromNode":"f15c32dedb4cca50","fromSide":"bottom","toNode":"153a23b196f7a2af","toSide":"left","toEnd":"none"}
 	]
 }
