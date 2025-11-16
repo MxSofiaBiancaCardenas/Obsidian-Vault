@@ -7,8 +7,8 @@
  - [ ] Collect [[OCR]] data from all of our boxes (I'll help you naman kung paano ito)
 
 - **Once dumating yung postage stamps natin, take a picture of each stamp individually for synthetic data generation.**
-	- [ ] picture postage stamps for synthetic data generation
-	- [ ] once double sided tape has arrived, make physical mails
+	- [x] picture postage stamps for synthetic data generation
+	- [x] once double sided tape has arrived, make physical mails
 - **Then, we will create the real-world postage stamp dataset together**
 - **Then, image capture the postage stamp envelopes**
 - **Fix the data -> data annotation**
@@ -22,3 +22,5 @@
 - [ ] Finetune object detection model on postage stamps
 - [ ] Learn about LLMs
 - [ ] Think of ways to make the system efficient (is there a better layout design?)
+
+- [ ] Research about reinforcement learning of xarm6 lerobot

@@ -36,7 +36,11 @@
 		{"id":"15e63fe8c9beeba7","type":"text","text":"Context Window","x":2154,"y":720,"width":169,"height":60},
 		{"id":"d4c2f85947980f87","type":"text","text":"Max number of tokens that the model can consider when generating the next token. Includes the original input prompt, subsequent conversation, the latest input prompt and almost all the output prompt","x":1841,"y":800,"width":796,"height":80},
 		{"id":"35e33a6c2f0467e8","type":"text","text":"**Generators** are a special way to create iterators, which are objects you can loop through one element at a time. Generators make it easy to work with data one piece at a time, especially when you don’t want to load everything into memory at once.\n\n**Key Concepts**\n1. **Generators** allow you to iterate over data without creating a complete list in memory. Instead, they produce values one at a time as you need them.\n2. **The `yield` keyword** is the core of a generator. When a function has `yield` instead of `return`, it becomes a generator function. Each time `yield` is called, it pauses the function, saving its state, and returns a value to the caller. \n3. **Lazy Evaluation**: Generators don’t calculate values until you actually need them, which saves memory.","x":2722,"y":-170,"width":796,"height":330},
-		{"id":"a2a358f2a6ac52e5","type":"text","text":"Generators","x":3055,"y":-280,"width":130,"height":60}
+		{"id":"a2a358f2a6ac52e5","type":"text","text":"Generators","x":3055,"y":-280,"width":130,"height":60},
+		{"id":"7d5c0a827aff5804","type":"text","text":"**Restart session** - no need to pip install again\n**Disconnect and delete runtime** - nee to install dependencies again (start from scratch)","x":3560,"y":-170,"width":796,"height":90},
+		{"id":"2954bffc78e50e85","type":"text","text":"Google Colab","x":3878,"y":-280,"width":160,"height":60},
+		{"id":"6e5b32a6f2420589","x":3821,"y":-20,"width":274,"height":60,"type":"text","text":"Two API Levels of Hugging Face"},
+		{"id":"ba4b8b749b5b3ae2","type":"text","text":"**Pipelines** \n- Higher level APIs to carry out standard tasks incredibly quickly\n- for simple out-of-the-box inference tasks\n\n\n**Tokenizers and Models** \n- Lower level APIs to provide the most power and control","x":3560,"y":100,"width":796,"height":260}
 	],
 	"edges":[
 		{"id":"a7d5676a5c0c5368","fromNode":"a16f83204550d89f","fromSide":"bottom","toNode":"1e89a00a7c173cdd","toSide":"top","toEnd":"none"},
@@ -52,6 +56,7 @@
 		{"id":"a6f0bfa11096fd03","fromNode":"7ab44fc03319ab0d","fromSide":"bottom","toNode":"a348c8e730509e6d","toSide":"top","toEnd":"none"},
 		{"id":"0913b56efbcf894c","fromNode":"0d4df57b22cfbe95","fromSide":"bottom","toNode":"15e63fe8c9beeba7","toSide":"top","toEnd":"none"},
 		{"id":"4b327d3f66f10648","fromNode":"15e63fe8c9beeba7","fromSide":"bottom","toNode":"d4c2f85947980f87","toSide":"top","toEnd":"none"},
-		{"id":"9e84e708e484bc4c","fromNode":"a2a358f2a6ac52e5","fromSide":"bottom","toNode":"35e33a6c2f0467e8","toSide":"top","toEnd":"none"}
+		{"id":"9e84e708e484bc4c","fromNode":"a2a358f2a6ac52e5","fromSide":"bottom","toNode":"35e33a6c2f0467e8","toSide":"top","toEnd":"none"},
+		{"id":"c2b131c2696797ed","fromNode":"2954bffc78e50e85","fromSide":"bottom","toNode":"7d5c0a827aff5804","toSide":"top","toEnd":"none"}
 	]
 }

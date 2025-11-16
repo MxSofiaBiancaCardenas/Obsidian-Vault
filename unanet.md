@@ -57,6 +57,7 @@ Oct. 30
 
 Nov. 3
 - Continued learning LLM in Udemy (Building a Website Summarizer with OpenAI Chat Completions API)
+- Meeting with Mailroom team
 - Research for existing robot arms that are trainable
 	- StandardBots
 	- SAM Industry Robots (Hot Sale 4-Axis Robotic Arm Industrial Robot Used for Pick and Place, Robotic Arm Industrial SCARA Robot Used for Pick and Place)
@@ -84,5 +85,44 @@ Nov. 5
 
 Nov. 6
 - Continued learning LLM in Udemy
-- Completed Lessons for week 2: Building gradio interface with callbacks and sharing, Building gradio interfaces with authentication and GPT integration; Python generators; Markdown responses and streaming with Gradio and OpenAI; Building multi-model gradio UIs with GPT & Claude streaming; Building Chat UIs with gradio; Building a streaming chatbot with gradio and openai api; System prompts, multi-shot prompting, and RAG; How LLM calling really works; Common use cases for LLM tools and agentic AI workflows; Building an airline AI assistant tool calling in OpenAI & Gradio; Handling multiple tool calls with OpenAI & Gradio; Building tool calling with SQLite database integration; Intro to Agentic AI & building multi-tool workflows; How Gradio works; Running multimodal AI assistant with gradio & tools
+- Completed Lessons for week 2: Building gradio interface with callbacks and sharing; Building gradio interfaces with authentication and GPT integration; Python generators; Markdown responses and streaming with Gradio and OpenAI; Building multi-model gradio UIs with GPT & Claude streaming; Building Chat UIs with gradio; Building a streaming chatbot with gradio and openai api; System prompts, multi-shot prompting, and RAG; How LLM calling really works; Common use cases for LLM tools and agentic AI workflows; Building an airline AI assistant tool calling in OpenAI & Gradio; Handling multiple tool calls with OpenAI & Gradio; Building tool calling with SQLite database integration; Intro to Agentic AI & building multi-tool workflows; How Gradio works; Running multimodal AI assistant with gradio & tools
 - Attended a meeting with Universal Robots for inquiry of their collaborative robots (with Sir Kendrick)
+
+Nov. 7
+- Attended a meeting for concept status update of TeleDraft project
+- Started creating a script for converting into text and markdown file
+- Created a draft script for chatbot using Gradio (for testing)
+
+Nov. 10
+- Revised the script of the chatbot for HSE
+- Created a script for organizing the markdown file 
+
+Nov. 11
+- Continued learning LLM in Udemy
+- Completed Lessons for week 3: Intro to Hugging Face; HuggingFace Libraries; Intro to Google Colab and Cloud GPUs; Setup, Runtime, and Free GPU of Google Colab; Setting up Colab with Hugging Face; Runing Stable Diffusion and FLUX on colab
+- Research about Reinforcement Learning of robotic arm (for xarm6)
+- Attended the training/tutorial on how to setup and use the Creality Raptor Pro 3D Scanner
+
+Nov. 12
+- Continued learning LLM in Udemy
+- Completed Lessons for week 3: Intro to HF Pipelines; HF Pipelines API for sentiment analysis; Named Entity Recognition, Q&A, & HF Face pipeline tasks; HF face pipelines; Tokenizers; Encoding & decoding in llama 3.1; Llama tokenizers & special tokens; How chat templates work; Comparing Phi-4, DeepSeek, & QWENCoder; Deep dive into transformers, quantization, & neural networks; Working with HF Transformers low-level API & Quantization; PyTorch model architecture & token embeddings; Decoder Layers, Attention, & Why Non-Linearity Matters; Running open-source LLMs; Visualizing token-by-token inference in GPT models; Building meeting minutes from audio with Whisper & Google Colab; Building meeting minutes with OpenAI Whisper & LLaMA 3.2; Build synthetic data generator with open source models
+- Completed Lessons for week 4: Choosing the right LLM; Parameters, training data and why it matters; Understanding AI model benchmarks; Data contamination & overfitting; Build a connect four leaderboard
+
+Nov. 13
+- Continued learning LLM in udemy
+- Completed Lessons for week 4: Navigating AI leaderboards; Model intelligence vs cost comparison; Essential AI model leaderboards; Blind testing AI model with community elo ratings; Commercial use cases; Selecting LLMs for code generation; Selecting frontier models; Porting Python to C++ with GPT-5; GPT-5 vs Claude vs Gemini vs Groq performance; Open source models for code generation; Building a Gradio UI to test Pyton-to-C++ code conversion models; Qwen 3 Coder vs GPT OSS; Model evaluation; Python to Rust Code Translation; Porting Python to Rust; Rust code generation speed challenge 
+- Attended a Roundtable Discussion (My Intelligent Assistant)
+
+Nov. 14
+- Continued learning LLM in udemy
+- Completed Lessons for week 5: Intro to RAG; Building a simple RAG knowledge assistant; Building a simple RAG system; Vector Embeddings & Encoder LLMs; How vector embeddings represent meaning; Understanding the big idea behind RAG & vector data stores; Intro LangChain & Vector Databases; Breaking documents into chunks with LangChain text splitters; Encoder Models vs Vector Databases; Creating vector stores with Chroma & visualizing embeddings with t-SNE; 3D vector visualizations & comparing embedding models; Building a complete RAG pipeline w/ LangChain & Chroma; Building a RAG pipeline w/ LangChain; Building RAG w/ LangChain; Building production RAG with Python Modules & Gradio UI; RAG w/ conversation history; RAG evaluations; Evaluating RAG Systems; Evaluating RAG answers w/ structured outputs; Running RAG evaluations with gradio; Experimenting with Chunking Strategies & embedding models in RAG; Testing OpenAI embeddings & evaluating RAG performance gains; Advanced RAG techniques (pre-processing, re-ranking & evals, chunking, encoders & query rewriting, query expansion, re-ranking & GraphRAG); Building advanced RAG w/ langchain; Creating embeddings w/ chroma, visualizing w/ t-SNE, & re-ranking; Building RAG w/ langchain; Building production RAG; 
+
+
+
+Assignment:
+when to use
+```
+document = []
+document = ""
+document = {}
+```
