@@ -22,35 +22,52 @@
             }
           },
           {
-            "id": "5e03421a49815fce",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md"
-              },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2025-11-14 14.13.49.excalidraw"
-            }
-          },
-          {
-            "id": "8311c692a6bf56f0",
+            "id": "ca632fb9a8304fc0",
             "type": "leaf",
             "state": {
               "type": "canvas",
               "state": {
                 "file": "LLM Course.canvas",
                 "viewState": {
-                  "x": 3965.397629346365,
-                  "y": 195.8680631670008,
-                  "zoom": -0.45951472401375065
+                  "x": 240.1504893864801,
+                  "y": -759.1709394975358,
+                  "zoom": -0.5427802349469987
                 }
               },
               "icon": "lucide-layout-dashboard",
               "title": "LLM Course"
             }
+          },
+          {
+            "id": "9fc0ff43b6a67f0a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AI Implementation for HSE.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AI Implementation for HSE"
+            }
+          },
+          {
+            "id": "312c311c67a45b27",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "All about RAG.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "All about RAG"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -69,7 +86,7 @@
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "alphabetical",
+                "sortOrder": "byModifiedTime",
                 "autoReveal": false
               },
               "icon": "lucide-folder-closed",
@@ -200,23 +217,36 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "967110c7ad8017a6",
+  "active": "9fc0ff43b6a67f0a",
   "lastOpenFiles": [
-    "API Keys.md",
+    "git-diagnostics-2025-11-21-1610.zip",
     "unanet.md",
-    "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md",
-    "Excalidraw/desktop.ini",
-    "Excalidraw/Drawing 2025-11-14 14.13.37.excalidraw.md",
-    "Excalidraw/Drawing 2025-11-14 14.13.48.excalidraw.md",
-    "Excalidraw",
+    "AI Implementation for HSE.md",
+    "All about RAG.md",
+    "Pasted image 20251120145008.png",
+    "Pasted image 20251120144753.png",
+    "Pasted image 20251120144140.png",
+    "Pasted image 20251120143900.png",
+    "Pasted image 20251120143153.png",
     "LLM Course.canvas",
+    "().md",
+    "Pasted image 20251119145716.png",
+    "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md",
+    "API Keys.md",
+    "Lerobot.md",
+    "Excalidraw/Drawing 2025-11-14 14.13.48.excalidraw.md",
+    "Excalidraw/Drawing 2025-11-14 14.13.37.excalidraw.md",
+    "Finetune object detection model for postage stamps (experiment on CNN, Vision Transformers, and VLM).md",
+    "Downdraft.canvas",
+    "Untitled.md",
+    "Untitled.canvas",
+    "Excalidraw/desktop.ini",
+    "Excalidraw",
     "My Intelligent Assistant (MIA).md",
     "Tasks.md",
     "Reinforcement Learning.md",
     "UR.md",
-    "Downdraft.canvas",
     "Pasted image 20251106091527.png",
-    "Untitled.md",
     "Detection of bulky objects.md",
     "Untitled.base",
     "Welcome.md",
@@ -225,13 +255,11 @@
     "NLP.md",
     "Making Environment in Ubuntu.md",
     "Keys.md",
-    "Finetune object detection model for postage stamps (experiment on CNN, Vision Transformers, and VLM).md",
     "Pasted image 20251104095102.png",
     "Pasted image 20251024095421.png",
     "create a link.md",
     "[bulky.md",
     "bulky object.md",
-    "Tasks (added).md",
     "desktop.ini"
   ]
 }

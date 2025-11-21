@@ -117,12 +117,28 @@ Nov. 14
 - Continued learning LLM in udemy
 - Completed Lessons for week 5: Intro to RAG; Building a simple RAG knowledge assistant; Building a simple RAG system; Vector Embeddings & Encoder LLMs; How vector embeddings represent meaning; Understanding the big idea behind RAG & vector data stores; Intro LangChain & Vector Databases; Breaking documents into chunks with LangChain text splitters; Encoder Models vs Vector Databases; Creating vector stores with Chroma & visualizing embeddings with t-SNE; 3D vector visualizations & comparing embedding models; Building a complete RAG pipeline w/ LangChain & Chroma; Building a RAG pipeline w/ LangChain; Building RAG w/ LangChain; Building production RAG with Python Modules & Gradio UI; RAG w/ conversation history; RAG evaluations; Evaluating RAG Systems; Evaluating RAG answers w/ structured outputs; Running RAG evaluations with gradio; Experimenting with Chunking Strategies & embedding models in RAG; Testing OpenAI embeddings & evaluating RAG performance gains; Advanced RAG techniques (pre-processing, re-ranking & evals, chunking, encoders & query rewriting, query expansion, re-ranking & GraphRAG); Building advanced RAG w/ langchain; Creating embeddings w/ chroma, visualizing w/ t-SNE, & re-ranking; Building RAG w/ langchain; Building production RAG; 
 
+Nov. 17
+- Research about Lerobot SO-101 and HopeJr
+- Created my own draft of RAG-based chatbot script
+- Integrated a re-ranking and query re-writing feature on my draft chatbot script
+- Continued learning LLM 
+- Completed Lessons for week 5: Fine-tuning LLMs; Finding & crafting datasets for LLM fine-tuning
+
+Nov. 18
+- revised chatbot script for optimization and lesser token usage
+- research about semantic caching for optimization of RAG-based chatbot
+- attended a meeting for AI Demonstration and Initial Plans on HSE department with Sir Rogene, Ma'am Jony, Sir Kenneth, and Sir Kendrick
+
+Nov. 19
+- learned RAG advanced techniques in udemy
+- revised chatbot script for optimization and lesser token usage
+- brainstormed and research about the features and implementation of our AI Chatbot (for HSE)
+
+Nov. 20
+- researched about 
+- re-learned RAG advanced techniques in udemy
+
+Nov. 21
+- semantic caching
 
 
-Assignment:
-when to use
-```
-document = []
-document = ""
-document = {}
-```
