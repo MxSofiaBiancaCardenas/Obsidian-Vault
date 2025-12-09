@@ -84,7 +84,8 @@
 
 - FAISS - opensource lib like chromadb
 
-RAG features from udemy
+
+### RAG features from udemy
 - re-ranking
 - query re-writing
 	- hit or miss if used alone
@@ -97,24 +98,9 @@ Current RAG features
 - query re-writing (uses llm)
 	- with merging the chunks of rewritten question and original question then reranking it
 - caching
-	- LangChain InMemoryCache
-		- Stores cached LLM results in **RAM** while your program is running
-		- Temporary — all data is lost when the program exits
-	- LangChain SQLiteCahce
-		- creates .db file
-		- does not perform semantic caching only exact match caching (only prompt caching?)\
-		- 
-	- GPTCache
-		- can do semantic caching?
-	- litellm has built-in cache??
-		- Redis Cache
-		- Qdrant semantic cache
-	- FAISS and Chroma[DB](https://huggingface.co/learn/cookbook/en/semantic_cache_chroma_vector_database)
-		- ChromaDB = Vector Database
-		- FAISS = Search Engine inside the database
-	- ChromaDB can do semantic caching?
+	- semantic search in the cache stored using ChromaDB and its similarity search built in function
 
-Notes for Current RAG
+### Notes for Current RAG
 - no need to use `from langchain_core.messages import SystemMessage, HumanMessage` because make_rag_messages is mor accurate
 	- SystemMessage, HumanMessage
 		- Ignores history
@@ -126,3 +112,21 @@ Notes for Current RAG
 - the gpt-oss from Groq is a tool-enabled model
 	- may use Groq built-in tool
 	- the completion is used for reranking and query rewriting
+- caching
+	- LangChain InMemoryCache
+		- Stores cached LLM results in **RAM** while your program is running
+		- Temporary — all data is lost when the program exits
+	- LangChain SQLiteCahce
+		- creates .db file
+		- does not perform semantic caching only exact match caching (only prompt caching?)\
+	- GPTCache
+		- can do semantic caching?
+	- litellm has built-in cache??
+		- Redis Cache
+		- Qdrant semantic cache
+	- FAISS and Chroma[DB](https://huggingface.co/learn/cookbook/en/semantic_cache_chroma_vector_database)
+		- ChromaDB = Vector Database
+		- FAISS = Search Engine inside the database
+	- ChromaDB can do semantic caching?
+
+

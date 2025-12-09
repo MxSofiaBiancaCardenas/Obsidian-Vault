@@ -20,7 +20,10 @@
 
 - [ ] Fix data on postage stamps (synthetic data and real data)
 - [ ] Finetune object detection model on postage stamps
-- [ ] Learn about LLMs
+- [x] Learn about LLMs
 - [ ] Think of ways to make the system efficient (is there a better layout design?)
 
 - [ ] Research about reinforcement learning of xarm6 lerobot
+
+- [ ] other ways beside imitation learning {preferred: (nvidia or oculus)}
+	- look for alternatives on how to train a robot arm (ex: Reinforcement Learning, Imitation Learning, utilizing Nvidia Products, Apple Vision)

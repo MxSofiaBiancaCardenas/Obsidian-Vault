@@ -88,7 +88,7 @@ Their RAG latency
 
 
 ## Techniques
-- hybrid search
+- hybrid search (semantic and BM25)
 - with re-ranking
 	- not necessary to use a large model for re-ranking
 - caching
@@ -99,3 +99,11 @@ Their RAG latency
 	- "For that, I’ve implemented some state by fetching history from the Slack API. This lets the agent see around 3–6 previous messages when responding"
 
 
+
+**Prompt Caching** - exact match, exact words
+**Semantic Caching** - the prompt may be in different words or different way of sentence structure, based on context
+
+
+RAG technique[s](https://github.com/NirDiamant/RAG_Techniques)
+Multimodal RAG from Langchain [cookbook](https://langchain-opentutorial.gitbook.io/langchain-opentutorial/19-cookbook/06-multimodal/10-geminimultimodalrag)
+Upstage Document Parse

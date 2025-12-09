@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "ee83c7115860c1bb",
+        "id": "59d04e4436b5b900",
         "type": "tabs",
         "children": [
           {
-            "id": "967110c7ad8017a6",
+            "id": "b912980642bd9f1d",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -22,48 +22,29 @@
             }
           },
           {
-            "id": "ca632fb9a8304fc0",
+            "id": "285e3a6eb8df906b",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "excalidraw",
               "state": {
-                "file": "LLM Course.canvas",
-                "viewState": {
-                  "x": 240.1504893864801,
-                  "y": -759.1709394975358,
-                  "zoom": -0.5427802349469987
-                }
+                "file": "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md"
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "LLM Course"
+              "icon": "excalidraw-icon",
+              "title": "Drawing 2025-11-14 14.13.49.excalidraw"
             }
           },
           {
-            "id": "9fc0ff43b6a67f0a",
+            "id": "821d3429588492ce",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AI Implementation for HSE.md",
+                "file": "Robot Arm Training.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AI Implementation for HSE"
-            }
-          },
-          {
-            "id": "312c311c67a45b27",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "All about RAG.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "All about RAG"
+              "title": "Robot Arm Training"
             }
           }
         ],
@@ -217,49 +198,51 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "9fc0ff43b6a67f0a",
+  "active": "821d3429588492ce",
   "lastOpenFiles": [
-    "git-diagnostics-2025-11-21-1610.zip",
     "unanet.md",
-    "AI Implementation for HSE.md",
+    "Robot Arm Training.md",
+    "Games.md",
+    "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md",
+    "().md",
+    "Excalidraw/Drawing 2025-11-14 14.13.37.excalidraw.md",
     "All about RAG.md",
+    "RAG chatbot.md",
+    "Tasks.md",
+    "AI Implementation for HSE.md",
+    "LLM Course.canvas",
+    "Untitled.base",
+    "Keys.md",
+    "Pasted image 20251125092143.png",
     "Pasted image 20251120145008.png",
     "Pasted image 20251120144753.png",
-    "Pasted image 20251120144140.png",
+    "Pasted image 20251125092229.png",
+    "Pasted image 20251125092307.png",
+    "Pasted image 20251125092406.png",
+    "Pasted image 20251125094048.png",
+    "Pasted image 20251125093912.png",
+    "Pasted image 20251125093950.png",
     "Pasted image 20251120143900.png",
-    "Pasted image 20251120143153.png",
-    "LLM Course.canvas",
-    "().md",
-    "Pasted image 20251119145716.png",
-    "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md",
+    "Untitled.md",
+    "Making Environment in Ubuntu.md",
+    "Excalidraw/Drawing 2025-11-14 14.13.48.excalidraw.md",
+    "git-diagnostics-2025-11-21-1610.zip",
     "API Keys.md",
     "Lerobot.md",
-    "Excalidraw/Drawing 2025-11-14 14.13.48.excalidraw.md",
-    "Excalidraw/Drawing 2025-11-14 14.13.37.excalidraw.md",
     "Finetune object detection model for postage stamps (experiment on CNN, Vision Transformers, and VLM).md",
     "Downdraft.canvas",
-    "Untitled.md",
     "Untitled.canvas",
     "Excalidraw/desktop.ini",
     "Excalidraw",
     "My Intelligent Assistant (MIA).md",
-    "Tasks.md",
     "Reinforcement Learning.md",
     "UR.md",
-    "Pasted image 20251106091527.png",
     "Detection of bulky objects.md",
-    "Untitled.base",
     "Welcome.md",
     "Object Detection Models.md",
     "OCR.md",
     "NLP.md",
-    "Making Environment in Ubuntu.md",
-    "Keys.md",
-    "Pasted image 20251104095102.png",
-    "Pasted image 20251024095421.png",
     "create a link.md",
-    "[bulky.md",
-    "bulky object.md",
     "desktop.ini"
   ]
 }
