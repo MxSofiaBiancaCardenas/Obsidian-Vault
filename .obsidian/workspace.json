@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "unanet.md",
+                "file": "Games.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "unanet"
+              "title": "Games"
             }
           },
           {
@@ -29,8 +29,8 @@
               "state": {
                 "file": "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md"
               },
-              "icon": "excalidraw-icon",
-              "title": "Drawing 2025-11-14 14.13.49.excalidraw"
+              "icon": "lucide-ghost",
+              "title": "excalidraw"
             }
           },
           {
@@ -47,8 +47,7 @@
               "title": "Robot Arm Training"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -198,7 +197,7 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "821d3429588492ce",
+  "active": "b912980642bd9f1d",
   "lastOpenFiles": [
     "unanet.md",
     "Robot Arm Training.md",
