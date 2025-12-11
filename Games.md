@@ -7,27 +7,36 @@
 - Magbigay ng tatlong sagot base sa tanong within 5 seconds
 - First Game
 - 11 questions
-- Prize: Kisses (kiss mula kay blank) and Mystery item (mga gamit sa office) and 50 pesos
+- Prize: Kisses (kiss mula kay blank) and 50 pesos
+	- 2 kisses each (consolation na rin) (22)
+	- Cotton buds
 
 **Guess the Ferson**
 - Guess who is in the picture based on their eyes and lips only
 - 5 items
 - Second Game
-- Prize: Mystery set 
-	- PC Package: Pancit Canton Set
-	- Whitening Package: Surf at Zonrox
-	- Clothing Package: Hanger
-	- Body Package: Efficacent Oil at Vicks Vaporabe
-	- 1k: isang kilo na bigas
+- Prize: 
+	- Mystery set 
+		- PC Package: Pancit Canton Set, 3 kitkats
+		- Whitening Package: Surf at Zonrox, 3 kitkats
+		- Clothing Package: Hanger, 3 kitkats
+		- Body Package: Efficacent Oil at Vicks Vaporabe, 3 kitkats
+		- 1k: isang kilo na bigas, 3 kitkats
+	- Consolation
+		- 11 lahat makakatanggap cotton buds
 
 **Vest in Spelling**
 - Answer the given question using the provided letter in the vest
 - 4 or 5 letter word ang maaaring maging sagot (pag 4 letters lang ay yung isang tao na di kailangan ay kailang umupo muna)
 - Dalawang team then ang mauunang magsabi or isigaw ang kanilang team name sila ang may puntos
 - Prize:
-	- 
-- Consolation Prize:
-	- Chocolates
+	- 4 kitkats each for losers (16) consolation
+	- 8 wet wipes lahat makakatanggap
+	- 2 kisses for losers (8)
+	- 4 bowls
+	- 4 towels
+	- 4 tissue packs
+	- 4 kitkats (1 each lang sa mananalo)
 
 **Bato-Bato Pick with a Twist**
 - Bato-bato pick na lahat ng players ay may 50 pesos sa una
@@ -85,3 +94,13 @@
 - Tagalog ng I wish
 	- SANA
 
+
+45 kitkats - 15 + 20
+~~30 kisses - 22 + 8~~ 
+5 mug -  raffle
+5 bowl - 4 = 1 left raffle
+5 towels - 4 = 1 left raffle
+22 cotton buds - 11 (pag nakasagot sa give me 3some) + 11 (ang matitira iparaffle)
+5 tissue packs - 4 = 1 left raffle
+12 wet wipes - 8 = 4 left raffle
+1 lutuan - raffle
