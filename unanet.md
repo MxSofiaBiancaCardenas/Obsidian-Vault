@@ -75,5 +75,9 @@ Dec. 5
 
 Dec. 9
 - continued exploring MuJoCo simulator (mujoco_basic, robot_arms, trossen's document on mujoco and its dataset structure)
-- tried creating a motion capture script for trossen arms
+- tried creating a motion capture script for trossen arms using mujoco
 
+Dec. 10
+- continued exploring MuJoCo simulator(trossen's document on mujoco, how to do motion capture on mujoco, mujoco mjx)
+- revised the motion capture script for trossen amrs using mujoco
+- researched about JAX framework

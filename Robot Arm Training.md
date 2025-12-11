@@ -267,3 +267,18 @@ Structure
 ### Function
 get_reward() is for evaluating and filtering out the datasets in which it only keeps the episodes where the reward is 4 = successful transfer
 
+
+JAX 
+- a library for array computation, like numpy
+- provides a NumPy-inspired interface for convenience
+
+Mujoco XLA (MJX)
+- MJX uses JAX framework to run multiple simulations simultaneous on GPU
+- not suitable for single scene simulation (10x slower than mujoco)
+
+Mujoco Mocap [Tutorial](https://github.com/mochan-b/mujoco_mocap_tutorial)
+- GLFW Keyboard Key tokens [GLFW](https://www.glfw.org/docs/3.3/group__keys.html)
+
+Impedance - how a robot "pushes back" when something pushes it
+
+Trossen Robotics built a simulation of their robotic arm using MuJoCo physics engine, and they're using DeepMind's **dm_control** software framework as the layer that wraps and controls MuJoCo. Think of it like this: MuJoCo is the engine, and dm_control is the steering wheel and dashboard.
