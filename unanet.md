@@ -78,6 +78,11 @@ Dec. 9
 - tried creating a motion capture script for trossen arms using mujoco
 
 Dec. 10
-- continued exploring MuJoCo simulator(trossen's document on mujoco, how to do motion capture on mujoco, mujoco mjx)
-- revised the motion capture script for trossen amrs using mujoco
+- continued exploring MuJoCo simulator (trossen's document on mujoco, how to do motion capture on mujoco, mujoco mjx)
+- revised the motion capture script for trossen arms using mujoco
 - researched about JAX framework
+
+Dec. 11
+- continued exploring MuJoCo simulator (trossen's documentation on mujoco)
+- recorded episodes of sample trossen scene in mujoco using a GPU
+- tried the aloha training based on trossen's documentation

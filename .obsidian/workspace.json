@@ -1,40 +1,28 @@
 {
   "main": {
-    "id": "c61a7ce6c3cf55cc",
+    "id": "181294773108fd58",
     "type": "split",
     "children": [
       {
-        "id": "59d04e4436b5b900",
+        "id": "77996dc472ee478f",
         "type": "tabs",
         "children": [
           {
-            "id": "b912980642bd9f1d",
+            "id": "7d84f9c576f7e7cb",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Games.md",
+                "file": "unanet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Games"
+              "title": "unanet"
             }
           },
           {
-            "id": "285e3a6eb8df906b",
-            "type": "leaf",
-            "state": {
-              "type": "excalidraw",
-              "state": {
-                "file": "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md"
-              },
-              "icon": "lucide-ghost",
-              "title": "excalidraw"
-            }
-          },
-          {
-            "id": "821d3429588492ce",
+            "id": "ba24c7e4fe4b2f25",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -53,20 +41,20 @@
     "direction": "vertical"
   },
   "left": {
-    "id": "2a00920c26bbc05f",
+    "id": "3e4c51c5706ea8fc",
     "type": "split",
     "children": [
       {
-        "id": "355225180253ef45",
+        "id": "aefbbfda12103cc2",
         "type": "tabs",
         "children": [
           {
-            "id": "2c6243276f4afc6b",
+            "id": "f19c835f584419bd",
             "type": "leaf",
             "state": {
               "type": "file-explorer",
               "state": {
-                "sortOrder": "byModifiedTime",
+                "sortOrder": "alphabetical",
                 "autoReveal": false
               },
               "icon": "lucide-folder-closed",
@@ -74,7 +62,7 @@
             }
           },
           {
-            "id": "e9f30a21c8204819",
+            "id": "9f095aee2f0cc0cf",
             "type": "leaf",
             "state": {
               "type": "search",
@@ -91,7 +79,7 @@
             }
           },
           {
-            "id": "bdd4a876b3a84f44",
+            "id": "5812acfe1069b644",
             "type": "leaf",
             "state": {
               "type": "bookmarks",
@@ -104,52 +92,52 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
+    "width": 300,
     "collapsed": true
   },
   "right": {
-    "id": "740b6a48140b15c9",
+    "id": "6b003f09db18df9b",
     "type": "split",
     "children": [
       {
-        "id": "eaa3ded64237e12d",
+        "id": "6235b945f845a24b",
         "type": "tabs",
         "children": [
           {
-            "id": "2767f14e206b95b6",
+            "id": "e0412657b0dc5504",
             "type": "leaf",
             "state": {
               "type": "backlink",
               "state": {
                 "file": "unanet.md",
-                "collapseAll": true,
-                "extraContext": true,
+                "collapseAll": false,
+                "extraContext": false,
                 "sortOrder": "alphabetical",
-                "showSearch": true,
+                "showSearch": false,
                 "searchQuery": "",
                 "backlinkCollapsed": false,
-                "unlinkedCollapsed": false
+                "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
               "title": "Backlinks for unanet"
             }
           },
           {
-            "id": "8cfc9cc0a66b42be",
+            "id": "a209e745cf0b4295",
             "type": "leaf",
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Tasks.md",
+                "file": "unanet.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "Outgoing links from Tasks"
+              "title": "Outgoing links from unanet"
             }
           },
           {
-            "id": "0d3b49854e5c0f3d",
+            "id": "d5a8c7e284c8771f",
             "type": "leaf",
             "state": {
               "type": "tag",
@@ -164,7 +152,7 @@
             }
           },
           {
-            "id": "76e04a6426dde96c",
+            "id": "cca4aaf9832132d9",
             "type": "leaf",
             "state": {
               "type": "outline",
@@ -197,57 +185,11 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "b912980642bd9f1d",
+  "active": "7d84f9c576f7e7cb",
   "lastOpenFiles": [
-<<<<<<< Updated upstream
     "Robot Arm Training.md",
-    "Games.md",
-    "unanet.md",
-=======
     "unanet.md",
     "Games.md",
-    "Robot Arm Training.md",
->>>>>>> Stashed changes
-    "Excalidraw/Drawing 2025-11-14 14.13.49.excalidraw.md",
-    "().md",
-    "Excalidraw/Drawing 2025-11-14 14.13.37.excalidraw.md",
-    "All about RAG.md",
-    "RAG chatbot.md",
-    "Tasks.md",
-    "AI Implementation for HSE.md",
-    "LLM Course.canvas",
-    "Untitled.base",
-    "Keys.md",
-    "Pasted image 20251125092143.png",
-    "Pasted image 20251120145008.png",
-    "Pasted image 20251120144753.png",
-    "Pasted image 20251125092229.png",
-    "Pasted image 20251125092307.png",
-    "Pasted image 20251125092406.png",
-    "Pasted image 20251125094048.png",
-    "Pasted image 20251125093912.png",
-    "Pasted image 20251125093950.png",
-    "Pasted image 20251120143900.png",
-    "Untitled.md",
-    "Making Environment in Ubuntu.md",
-    "Excalidraw/Drawing 2025-11-14 14.13.48.excalidraw.md",
-    "git-diagnostics-2025-11-21-1610.zip",
-    "API Keys.md",
-    "Lerobot.md",
-    "Finetune object detection model for postage stamps (experiment on CNN, Vision Transformers, and VLM).md",
-    "Downdraft.canvas",
-    "Untitled.canvas",
-    "Excalidraw/desktop.ini",
-    "Excalidraw",
-    "My Intelligent Assistant (MIA).md",
-    "Reinforcement Learning.md",
-    "UR.md",
-    "Detection of bulky objects.md",
-    "Welcome.md",
-    "Object Detection Models.md",
-    "OCR.md",
-    "NLP.md",
-    "create a link.md",
-    "desktop.ini"
+    "Untitled 1.md"
   ]
 }

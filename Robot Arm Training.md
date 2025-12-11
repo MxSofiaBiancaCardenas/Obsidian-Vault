@@ -282,3 +282,8 @@ Mujoco Mocap [Tutorial](https://github.com/mochan-b/mujoco_mocap_tutorial)
 Impedance - how a robot "pushes back" when something pushes it
 
 Trossen Robotics built a simulation of their robotic arm using MuJoCo physics engine, and they're using DeepMind's **dm_control** software framework as the layer that wraps and controls MuJoCo. Think of it like this: MuJoCo is the engine, and dm_control is the steering wheel and dashboard.
+
+For training the trossen ai arm using mujoco for recording simulation data as HDF5
+- collect simulation data in Mujoco then save it as hdf5 data
+- train ACT policy with hdf5 data - [aloha stationary training](https://docs.trossenrobotics.com/aloha_docs/2.0/training.html#train-and-evaluate) 
+- deploy it to the real hardware
