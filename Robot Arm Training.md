@@ -1,7 +1,18 @@
 
+1. **AI Approach - Familiarize with IL/RL**
+2. **Simulation Software - Familiarize with Mujoco/Isaac Sim**
+3. **Dataset Format - Familiarize with Formats**
+4. **Cloud Storage - Familiarize with Azure Blob Storage**
+5. **Cloud GPU - Familiarize with Runpod**  
+	- Docker is preferred here also
+6. **Jetson Nano - Familiarize with Jetson Nano + Lerobot**  
+    - Need to learn docker bc it's hard to configure environment
+
+
 # NEED MONG ARALIN
 - MuJoCo XML [docs](https://mujoco.readthedocs.io/en/stable/XMLreference.html)
 	- MJCF - MuJoCo Configuration Format 
+- ROS
 
 
 ## Virtual Reality
@@ -207,20 +218,79 @@ Population-Based Training - specific application of RL
 
 
 # Dataset Format
-## For Lerobot Imitation Learning
-|Field|Meaning|
-|---|---|
-|**action**|Desired robot movement (training label)|
-|**observation.state**|Actual robot joint positions|
-|**observation.images.up**|Top camera video metadata|
-|**observation.images.side**|Side camera metadata|
-|**timestamp**|Time of the frame|
-|**frame_index**|Index into the MP4 video|
-|**episode_index**|Which demonstration this row belongs to|
-|**index**|Global dataset row ID|
-|**task_index**|Which task this episode is for|
-|**data_path**|Parquet file path|
-|**video_path**|MP4 file path used for images|
+## Lerobot
+### For Lerobot Imitation Learning
+| Field                       | Meaning                                 |
+| --------------------------- | --------------------------------------- |
+| **action**                  | Desired robot movement (training label) |
+| **observation.state**       | Actual robot joint positions            |
+| **observation.images.up**   | Top camera video metadata               |
+| **observation.images.side** | Side camera metadata                    |
+| **timestamp**               | Time of the frame                       |
+| **frame_index**             | Index into the MP4 video                |
+| **episode_index**           | Which demonstration this row belongs to |
+| **index**                   | Global dataset row ID                   |
+| **task_index**              | Which task this episode is for          |
+| **data_path**               | Parquet file path                       |
+| **video_path**              | MP4 file path used for images           |
+It is organized into three main components:
+- Tabular Data: data such as joint states, actions, and timestamps
+- Visual Data: camera frames concatenated and encoded into MP4
+- Metadata: JSON/Parquet records describing schema (feature names, dtypes, shapes), frame rates, normalization stats, and episode segmentation (start/end offsets into shared Parquet/MP4 files)
+
+### Lerobot Structure
+dataset/
+├── meta/
+│   ├── episodes/
+│   │   └── chunk-000/
+│   │       └── file-000.parquet    # Episode metadata
+│   ├── tasks.parquet               # Task definitions
+│   ├── stats.json                  # Aggregated statistics
+│   └── info.json                   # Dataset information
+├── data/
+│   └── chunk-000/
+│       └── file-000.parquet        # Consolidated episode data
+└── videos/
+    └── camera_key/
+        └── chunk-000/
+            └── file-000.mp4        # Consolidated video files
+
+- ==`meta/info.json`==: This metadata is a central metadata file. It contains the complete dataset schema, defining all features (e.g., `observation.state`, `action`), their shapes, and data types. It also stores crucial information like the dataset’s frames-per-second (`fps`), `lerobot`’s version at the time of capture, and the path templates used to locate data and video files.
+- ==`meta/stats.json`==: This file stores aggregated statistics (mean, std, min, max) for each feature across the entire dataset, used for data normalization for most policy models and accessible externally via `dataset.meta.stats`.
+- ==`meta/tasks.jsonl`==: This file contains the mapping from natural language task descriptions to integer task indices, which are useful for task-conditioned policy training.
+- ==`meta/episodes/*`== This directory contains metadata about each individual episode, such as its length, the corresponding task, and pointers to where its data is stored in the dataset’s files. For scalability, this information is stored in files rather than a single large JSON file.
+- ==`data/*`==: Contains the core frame-by-frame tabular data, using parquet files to allow for fast, memory-mapped access. To improve performance and handle large datasets, data from multiple episodes are concatenated into larger files. These files are organized into chunked subdirectories to keep the size of directories manageable. A single file typically contains data for more than one single episode.
+- ==`videos/*`==: Contains the MP4 video files for all visual observation streams. Similar to the `data/` directory, the video footage from multiple episodes is concatenated into single MP4 files. This strategy significantly reduces the number of files in the dataset, which is more efficient for modern filesystems.
+
+## HDF5
+- `sim` A boolean attribute indicating whether the data was collected in simulation (`True`) or on real hardware (`False`).
+- `observations` group: Contains all the observations recorded during the simulation.
+    > - `images` subgroup: Stores image data from multiple cameras.
+    >     > - Each camera has its own dataset named after the camera (e.g., `cam_name`).
+    >     > - Dataset shape: `(max_timesteps, 480, 640, 3)`, where:
+    >     >     > - `max_timesteps`: Number of timesteps in the episode.
+    >     >     > - `480, 640, 3`: Image dimensions (height, width, RGB channels).
+    >     > - Data type: `uint8` (8-bit unsigned integers for pixel values).
+    >     > - Chunked storage: `(1, 480, 640, 3)` for efficient access to individual timesteps.
+    > - `qpos`: Joint positions of the robot arms in radians and gripper positions in meters.
+    >     > - Shape: `(max_timesteps, 16)`, where:
+    >     >     > - `max_timesteps`: Number of timesteps in the episode.
+    >     >     >     
+    >     >     > - `16`: Number of joints (8 per arm: 6 revolute in radians + 2 prismatic in meters).
+    > - `qvel`: Joint velocities of the robot arms in radians/s and gripper velocities in meters/s.
+    >     > - Shape: `(max_timesteps, 16)`.
+- `action`: Contains the commanded joint positions (in radians) and gripper positions (in meters) for the robot arms.
+    > - Shape: `(max_timesteps, 16)`, where:
+    >     > - `max_timesteps`: Number of timesteps in the episode.
+    >     > - `16`: Number of control dimensions (8 per arm: 6 revolute joints in radians + 2 prismatic joints in meters).
+
+
+## Rosbag
+- a bag file for storing ROS message data
+- a ROS package that facilitates recording from and playing back from ROS topics (that were being published)
+- [Format](https://wiki.ros.org/Bags/Format/2.0#Records-1)
+- it is consist of a bag header, compressed chunks containing message data and connection records (topic names, message definitions), and a two-layer index structure that enables efficient random access to time-stamped messages organized by connection ID
+
 
 
 # Cloud GPU Options
@@ -287,3 +357,108 @@ For training the trossen ai arm using mujoco for recording simulation data as HD
 - collect simulation data in Mujoco then save it as hdf5 data
 - train ACT policy with hdf5 data - [aloha stationary training](https://docs.trossenrobotics.com/aloha_docs/2.0/training.html#train-and-evaluate) 
 - deploy it to the real hardware
+
+Temporal Aggregation (temporal_agg) - combining temporal_agg with ACT results to a smoother and more accurate robot motion
+
+CAD model to MJCF [file](https://yasunori.jp/en/2024/07/13/mujoco-model-yourself.html) 
+Python [library](https://github.com/neurobionics/onshape-robotics-toolkit) that can convert CAD files to URDF or MJCF (from onshape); [Documentation](https://neurobionics.github.io/onshape-robotics-toolkit/tutorials/export/)
+
+
+## Checkpoint Files:
+
+### Model Weights:
+
+- **`policy_best.ckpt`** - The best performing model during training (lowest validation loss) - **this is your main model**
+- **`policy_last.ckpt`** - The model from the final training epoch
+- **`policy_epoch_0_seed_0.ckpt`**, **`policy_epoch_4_seed_0.ckpt`** - Snapshots saved at specific epochs
+
+### Data & Stats:
+
+- **`dataset_stats.pkl`** - Statistics from your training dataset (mean, std for normalization)
+
+## **Evaluation Results:**
+
+### Text Results:
+
+- **`result_policy_best.txt`** - **This is key!** Contains your evaluation metrics:
+    - Success rate (e.g., "45/50 = 90% success")
+    - Average reward/return per episode
+    - Other performance statistics
+
+### Training Plots:
+
+- **`train_val_kl_seed_0.png`** - KL divergence between training and validation (measures overfitting)
+- **`train_val_l1_seed_0.png`** - L1 loss comparison (action prediction error)
+- **`train_val_loss_seed_0.png`** - Overall loss curves during training
+
+### Videos:
+
+- **50 rollout videos** - Visual recordings of your policy attempting the task 50 times in MuJoCo
+
+
+RLDS format
+
+
+
+Machine Learning Model Checkpoints [Explanation](https://medium.com/@narayan.raval.12/understanding-machine-learning-model-checkpoints-with-a-hands-on-example-9d40168de3ba)
+- ckpts files typically just contains the model weights and the developer will need to train the actual model by checkpoint callback before deploying but somehow in ACT/trossen the ckpt files is already deployable??
+- With that said, for ACT/Aloha, the trained policy is the trained model
+Conclusion:
+- ckpt from tensorflow are different from pytorch's ckpt, which is what ACT used
+
+Model Weights File Formats in Machine Learning [article](https://learnopencv.com/model-weights-file-formats-in-machine-learning/)
+
+
+# Jetson AGX Orin 
+- Jetson AGX Orin 64GB Developer Kit 
+- Application:
+	- can process large amounts of videos and images with Vision Language Models (VLM)
+	- incorporates NVIDIA Multi-standard Video Decoder which supports SD, HD, and UltraHD (8k, 4k, etc.)
+	- offers one-line deploy projects edge AI applications of generative AI including Ollama, Llama3; computer vision including YOLOv8; and others
+- "NVIDIA recommends to use Developer Kits for only development purposes. For production, customers should leverage our production modules."
+	- Jetson AGX Orin module is available in 64GB, 32GB, and Industrial versions
+- What is Jetson AGX [Orin](https://www.matlabexpo.com/content/dam/mathworks/mathworks-dot-com/images/events/matlabexpo/online/2022/machine-learning-with-simulink-and-nvidia-jetson.pdf)
+- a system-on-module (SOM) packing an Arm-based CPU, an Ampere architecture GPU, and a generous chunk of LPDDR5 memory—all integrated into a small, energy-efficient package
+- excels at real-time AI inference, handling sensor data, and powering autonomous decision-making, all while operating within tighter power and space constraints making it better GPU for AI applications ([RTX 3090 vs Jetson AGX Orin](https://www.lowtouch.ai/rtx-vs-jetson-agx-orin/))
+- consolidates CPU, GPU, and memory onto a single module; houses a 12-core Arm CPU, an Ampere-based GPU with around 2,000 CUDA cores, and 64GB of LPDDR5 memory
+- uses LPDDR5 memory for a total of 64GB capacity at around 200 GB/s bandwidth. This high-capacity, integrated memory is ideal for [large AI models](https://www.lowtouch.ai/ai-models-open-source-language-models/) and multiple neural networks running in parallel. And it sips power comparatively gently, with a configurable TDP that can scale from about 15W to 60W.
+- runs the NVIDIA JetPack SDK, providing a Linux-based environment optimized for AI and robotics; integrates with ROS and NVIDIA’s suite of AI inference tools
+
+| Feature            | NVIDIA Jetson AGX Orin 64GB                             |
+| ------------------ | ------------------------------------------------------- |
+| Product Type       | Embedded System-on-Module                               |
+| Primary Use Cases  | Edge AI, Robotics, Autonomous Machines, Inference       |
+| GPU Architecture   | Ampere-based GPU (Integrated in Orin SoC)               |
+| CPU                | 12-core Arm v8.2 64-bit CPU integrated                  |
+| CUDA Cores         | ~2,048 (Ampere)                                         |
+| Tensor Cores       | 64                                                      |
+| Memory Capacity    | 64GB LPDDR5                                             |
+| Memory Bandwidth   | ~204 GB/s                                               |
+| Power Consumption  | Configurable 15W–60W (TDP)                              |
+| AI Performance     | Up to 275 TOPS (INT8) for edge inference                |
+| Software Ecosystem | JetPack SDK, DeepStream, ROS, TensorRT, Edge-focused AI |
+
+**Inferencing Performance of Jetson AGX Orin**
+
+| Vision Language Models    | Token/Sec |
+| ------------------------- | --------- |
+| Llava-7B                  | 42.2      |
+| Llava-13B                 | 21.5      |
+| MiniGPT4-7B               | 15.8      |
+| MiniGPT4-13B              | 8.4       |
+| **Large Language Models** |           |
+| Llama2-7B                 | 42.5      |
+| Llama2-13B                | 22.2      |
+| Llama2-70B                | 4.4       |
+| **Vision Transformers**   | **FPS**   |
+| EfficientViT              | 277       |
+| OWL-ViT                   | 95        |
+| CLIP Vision               | 28        |
+| MobileSAM                 | 26        |
+
+# Azure Blob
+- [documentation]([Azure Blob Storage documentation | Microsoft Learn](https://learn.microsoft.com/en-us/azure/storage/blobs/))
+
+
+runpod 
+[How Do I Transfer Data Into My Runpod? | Runpod Blog](https://www.runpod.io/blog/transfer-data-into-runpod)

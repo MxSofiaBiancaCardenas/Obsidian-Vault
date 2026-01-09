@@ -9,4 +9,8 @@
 
 # HopeJR
 - [discord]([Discord | #all-about-code | HOPEJr](https://discord.com/channels/1297582710235336805/1299092386206453770))
-- 
+
+
+# Imitation Learning 
+- Teleoperation of SO101 robot
+- Setup and calibrate first the robot

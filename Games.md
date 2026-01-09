@@ -1,5 +1,5 @@
 **Karaoke**
-- First to score 97
+- First to score 87
 - Whole duration of the program
 - Prize: 500 pesos
 
@@ -7,7 +7,7 @@
 - Magbigay ng tatlong sagot base sa tanong within 5 seconds
 - First Game
 - 11 questions
-- Prize: Kisses (kiss mula kay blank) and 50 pesos
+- Prize: Kisses (kiss mula kay blank) 
 	- 2 kisses each (consolation na rin) (22)
 	- Cotton buds
 
