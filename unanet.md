@@ -105,4 +105,5 @@ Jan 8
 - attended a meeting with the Mailroom Team and Board of Advisers regarding the status of the ARMOR Kit
 
 Jan 9
-- learn docker in udemy: Module intro (Deploying Docker Containers); From development to production; 
+- learn docker in udemy: Module intro (Deploying Docker Containers); From development to production
+- setup ROS2 in another laptop as my laptop was being setup by the IT for dual booting of Linux and Windows
