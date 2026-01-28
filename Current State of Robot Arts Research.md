@@ -1,7 +1,6 @@
 # Optimus Robot (Tesla)
 - Operators can provide verbal instructions due to its natural language processing capability
-
-## Hardware Specifications
+## Hardware
 - Capable of lifting 500kg loads (demonstrated lifting a concert grand piano)
 - Housing a 2.3 kWh battery in the torso for optimal weight distribution (The battery's capacity is estimated to last a full day’s work on a single charge)
 - Provides 28 degrees of freedom in the body and 11 dof per hand for complex articulation
@@ -10,9 +9,16 @@
 - Has tactile sensors throughout its structure enabling environment interaction
 - Has multiple autopilot-grade cameras providing visual perception of the environment
 - Force feedback sensing in the robot’s 2-axis feet ensures stable balance and terrain adaptation. Torque sensing throughout all joints enables precise control and safety limiting during operation.
-## Software Specifications
-- 
-
+## Software
+- runs on Tesla's System-on-Chip
+- employs camera-based perception without LiDAR, using end-to-end neural networks for everything from visual processing to motion planning
+- runs adapted FSD neural networks optimized for bipedal navigation and manipulation tasks
+- runs adapted FSD neural networks optimized for bipedal navigation and manipulation tasks
+- Tesla developed a library of natural motion references by mapping human movements, ensuring the robot’s actions appear natural and efficient
+- Generation 3: near-human walking speeds of 10-12 km/h, 99.7% facial recognition accuracy, 40% better battery life, and 97.3% navigation accuracy in complex environments
+### Learning
+- Fleet learning (every unit contributes in the performance of the entire network of units)
+- Uses environmental mapping and memory systems, contextual understanding capabilities, and real-time adaptation algorithms that reinforcement learning operates over and learns from
 ## Where it is used
 - Designed to handle repetitive or hazardous tasks, with current applications focused on:
 - sorting battery cells 
@@ -45,6 +51,7 @@
 # Figure (01, 02, 03) 
 
 ## Where it is used
+- partners with BMW and was pilot tested in their factories (completed various assembly tasks)
 
 ## Raw data for AI Training (or specify what the dataset format is e.g. Lerobot)
 
