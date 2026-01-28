@@ -1,3 +1,4 @@
+
 ROS
 - provides a way of separating you code into reusable blocks, along with set of communication tools to easily communicate between all your subprograms
 - provides several tools and plug&play libraries
@@ -10,7 +11,7 @@ touch <filename>.py
 ```
 Creating a Python package
 ```
-sofi@sofi-vm:~/ros2_ws/src$ ros 2 pkg create <package_name> --build-type ament_python --dependencies rclpy
+sofi@sofi-vm:~/ros2_ws/src$ ros2 pkg create <package_name> --build-type ament_python --dependencies rclpy
 ```
 - must be in source folder under the workspace folder 
 
@@ -52,7 +53,6 @@ Build - Source - Run
 ~/worskpace$ ros2 run my_py_pkg py_node # sample 
 ```
 
-
 #### C++
 Creating a cpp file
 ```
@@ -62,6 +62,23 @@ touch <filename>.cpp
 then same process of build-source-run with python
 
 
+
+# Create Workspace
+```
+mkdir <name_ws>
+cd <name_ws>
+mkdir src
+
+~/<name_ws>$ colcon build
+cd install
+~/<name_ws>/install$ source setup.bash
+gedit .bashrc
+```
+
+then add in the last line
+```
+source ~/<name_ws>/install/setup.bash
+```
 ### OOP Templates for Nodes
 Python
 ```
@@ -294,6 +311,18 @@ ros2 run my_py_pkg add_two_ints_client_no_oop --ros-args -r add_two_ints:=abc
 - you can create a message definition using other message definitions
 - are the actual content that you send over the topic or over the service
 
+## Create Interface package
+```
+$ cd ~/ros2_ws/src/
+$ ros2 pkg create robot_interfaces
+
+$ cd ~/ros2_ws/src/my_robot_interfaces/
+$ rm -rf include/
+$ rm -rf src/
+$ mkdir msg
+$ mkdir srv
+```
+
 ## Creating an Interface
 ### Creating message
 - Create a message folder (must be in the package path)
@@ -356,7 +385,7 @@ ros2_ws/src/robot_interfaces$ mkdir srv
 	- Start with and separate words with an uppercase, no dashes, and no underscores
 ```
 # Example
-ros2_ws/src/robot_interfaces$ touch ComputeRectangleArea.srv
+ros2_ws/src/robot_interfaces/srv$ touch ComputeRectangleArea.srv
 ```
 
 - Then build the package using colcon build
@@ -609,3 +638,21 @@ Run a launch file:
 for target position use Pythagorean theorem a^2 + b^2 = c^2
 
 Move Turtlesim robot to Goal location [article](https://automaticaddison.com/how-to-move-the-turtlesim-robot-to-goal-locations-ros/#:~:text=Real%2DWorld%20Applications,References)
+Go to Goal [tutorial](https://wiki.ros.org/turtlesim/Tutorials/Go%20to%20Goal)\
+Catch Them All [github](https://github.com/moekatra/catch_them_all_turtlesim)
+
+position = linear = distance of hypotenuse
+orientation = angular = difference of the target theta and self.theta
+
+**To determine the parameters for callbacks**
+For Service Callbacks:
+- always `(self, request, response)` - fixed by ROS2
+
+For Client Callbacks:
+- at least `(self, future)`
+- can be `(self, future, param1, param2)` if using partial from functools
+
+
+
+# Reminders
+- Always update package.xml and CMakeLists.txt for all packages

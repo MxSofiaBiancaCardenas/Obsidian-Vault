@@ -5,12 +5,15 @@
 For a full list of all commands, add --help after a command - e.g. docker --help , docker run --help etc.
 
 - `docker build .` - Build a Dockerfile and create your own Image based on the file
-	-`-t NAME:TAG` - Assign a `NAME` and a `TAG` to an image
+	- `.` - build context
+	- `-t NAME:TAG` - Assign a `NAME` and a `TAG` to an image
+	- `docker build -t NAME:TAG .`
 - `docker run IMAGE_NAME` - Create and start a new container based on `IMAGENAME` (or use the image id)
 	- `--name NAME` - Assign a `NAME` to the container. The name can be used for stopping and removing etc.
 	- `-d` - Run the container in **detached** mode (i.e. output printed by the container is not visible, the command prompt/terminal does NOT wait for the container to stop)
 	- `-it` - Run the container in "**interactive**" mode - the container/application is not visible, the command prompt/terminal. You can stop the container with `CTRL + C` when using the `-it` flag
 	- `--rm` - Automatically remove the container when it's stopped
+	- `docker run --name NAME --rm -d`
 - `docker attach CONTAINER` - attaches you to a running Container with an ID or name of `CONTAINER`
 - `docker ps` - List all running containers
 - `docker images` - List all locally stored images
@@ -19,7 +22,9 @@ For a full list of all commands, add --help after a command - e.g. docker --help
 - `docker image prune` - Remove all dangling images (untagged images)
 	- `-a` - Remove all locally stored images
 - `docker push IMAGE` - Push an image to DockerHub (or any other registry) - the image name/tag must include the repository name/url
+	- `docker push REPOSITORY/NAME:TAG`
 - `docker pull IMAGE` - Pull (download) an image from DockerHub (or any other registry) - this is done automatically if you just `docker run IMAGE` and the image wasn't pulled before
+	- `docker pull REPOSITORY/NAME:TAG`
 - `docker cp` - copy files or folders into a running container or out of a running container
 	- Copying a folder and its contents into a running container: `docker cp <folder>/<file> <container>:/<path>`
 	- Example: `docker cp dummy/. intelligent_moore:/test`
@@ -46,14 +51,17 @@ For a full list of all commands, add --help after a command - e.g. docker --help
 **Layers** - every instruction in an image creates a cacheable layer; layer helps with image re-building and sharing
 
 
-"A container (and therefore also the image) contains environment + code"
-
 "If you don't specify a CMD, the CMD of the base image will be executed. With no base image and CMD, you'd get an error"
 
 - The `EXPOSE 80` line in a Dockerfile is **just a note**. It says, “This app uses port 80,” but it doesn’t actually open the port.
 - To really make the port accessible from outside the container, you must use `-p` when running the container (for example: `docker run -p 80:80 …`).
 - So the **only thing required** for exposing a port is `-p`.
 - Adding `EXPOSE` is still considered **good practice** because it documents which ports the container is meant to use.
+
+# Container
+- isolated, single-task-focused, shareable, reproducible
+- "A container (and therefore also the image) contains environment + code"
+- stateless (+ volumes); meaning that the data is lost whenever is shut down with the exception of volumes; volumes survives a container shutdown
 
 # Images
 - Images are one of the two core building blocks Docker is all about (the other one is "Containers")
@@ -326,4 +334,336 @@ and finally (new with Laravel 12), _you MUST generate an encryption key_
 - Container apps might need a build step
 - Multi-container project might need to be split (or should be split) across multiple 
 - Trade-offs between control and responsibility might be worth it
+
+## Uploading to a Repository in DockerHub
+1. build the image
+2. create a repository in dockerhub and take note of the docker command tag ex; `sofiacardenas/goals-node`
+3. then name the tag ex: `docker tag goals-node sofiacardenas/goals-node`
+4. then push to hub `docker push sofiacardenas/goals-node`
+
+## AWS and EC2
+Connecting to EC2 instance
+- Through SSH Client
+	1. Open ssh client
+	2. Locate private key file (pem) must be in the same directory of the project
+	3. `chmod 400 "example-1.pem"`
+	4. Connect to instance using it public DNS Ex: `ssh -i "example-1.pem" ec2-user@ec2-3-27-88-104.ap-southeast-2.compute.amazonaws.com`
+
+Deploying containers on ECS Fargate [tutorial](https://www.youtube.com/watch?v=nWfwlOqs2p4)
+
+ECS Deployment bugfix [github](https://github.com/unsivilaudio/acad-learning/blob/master/docker-kubernetes/ECS%20Deployment.md)
+"Create the new VPC.  This will create a new default security group!  You will need to edit the inbound rules (0.0.0.0).  But you will notice the service can't be saved until you have subnets (it will not autopopulate because you don't have any subnets for that new VPC!).  You have to create the new subnet manually before you create the service.  Make sure you add that subnet to the new VPC you created (start naming things, it will help, you will get lost with the IDs if you have a bunch like i did from all my attempts).   You will have to add the outbound route Destination of 0.0.0.0 and the target IGW (internet gate way).   You will have to create this first too, so open up a new tab, create it, name it.  Then go back and add that IGW id to the target.  Finally, you will be able to deploy the service."
+
+### Notes
+- ALWAYS CHECK THE AWS REGION (CONNECT TO THE SAME REGION) because it where your created clusters, tasks, and services are stored
+	- currently connected to Sydney
+- Must create Target Group, Listener, Security Group, Load Balance
+- Load balancer is for creating a single and unique url which we can access instead of letting the ECS to always generate url when we update our container/serivce/task
+- For DNS name, to access it must include the route handles for the root path at the end of it ()
+	- DNS: http://alb-goals-node-88046457.ap-southeast-2.elb.amazonaws.com
+	- to access it: http://alb-goals-node-88046457.ap-southeast-2.elb.amazonaws.com/goals
+- For adding a volume(EFS - Elastic File System), for its network access configurations, create a new security group and set the inbound rules type to NFS, then choose the security group you created for managing container
+	- now connect it to mongodb container (or whichever container it is designed for)
+	- add mount point to the created volume 
+		- Ex. container: monogdb, source volume: data, container path: /data/db
+	- for the volume(data) to persist even if we updated the service, must stop first the current running task (the updated service will create a new task)
+
+### Credit Charges
+- Amazon ECS (36.9% of costs - ~$0.86/day)
+- Elastic Load Balancing (36.6% of costs - ~$0.86/day)
+-  VPC Services (22.5% of costs - ~$0.53/day)
+- EC2 Compute (2.8% of costs - ~$0.07/day)
+- Task definitions (versions) has no charges
+
+## Installing Docker on this VM
+- `sudo yum update -y`
+- `sudo yum -y install docker`
+- `sudo service docker start`
+- `sudo usermod -a -G docker ec2-user`
+- then docker login and logout
+- `sudo systemctl enable docker`
+- then check if docker is available: `docker version`
+
+
+## MongoDB Atlas
+- Create a cluster
+- must use the same version of mongodb official image from dockerhub as the mongodb in the created cluster
+- to successfully connect to mongodb
+	- change the version of node in dockerfile `FROM node:24`
+	- do the following
+Add dns in docker compose, in backend service
+```
+dns:
+- 8.8.8.8
+- 8.8.4.4
+```
+Change the mongoose.connect 
+```
+mongoose.connect(
+`mongodb+srv://${process.env.MONGODB_USERNAME}:${process.env.MONGODB_PASSWORD}@${process.env.MONGODB_URL}/${process.env.MONGODB_NAME}?appName=Cluster0`,
+	{
+	family: 4 # add this to connect to aws
+	})
+	.then((res) => {
+		console.log('CONNECTED TO MONGODB!!');
+		app.listen(80);
+	})
+	.catch((error)=> {
+	console.error('FAILED TO CONNECT TO MONGODB');
+	console.log(error);
+	});
+```
+Also change the mongoose version in package.json from backend/ (for assurance)
+```
+"mongoose": "^8.0.0"
+```
+
+
+Building
+`docker build -f frontend/Dockerfile.prod -t sofiacardenas/goals-react ./frontend`
+`frontend/Dockerfile.prod` - full path of the dockerfile
+`f` - (file) to specify the specific dockerfile 
+`-t` tag(name) the image
+`./frontend` - build context, reference files from this folder
+
+
+# Multi-Stage Builds
+- more than one nodes in dockerfile will produce multi-stage
+	-  can name the node `FROM node:alpine AS build`
+- stages can copy results (created files and folders) from each other
+- can either build the complete image or select individual stages
+- to build a specific stage
+	- `docker build --target build -f frontend/Dockerfile.prod ./frontend`
+	- `docker build --target <stagename> -f <path/dockerfile> ./<ref_folder>`
+
+# Deployment Considerations
+- replace bind mounts with volumes or copy
+- multiple containers might need multiple hosts; but they can also run on the same host (depends on application)
+- multi-stage builds help with apps that need a build step
+-  you can launch a remote server, install Docker and run your containers
+	- full control but you also need to manage everything
+- you can use a managed service instead
+	- less control and extra knowledge required but easier to use, less responsibility
+
+# Kubernetes
+- open-source system (and de-facto standard) for orchestrating container deployments
+	- automatic deployment, scaling & load balancing, management
+- you don't run container on your own, but still need to build image
+ - kubernetes is like docker compose for deploying containers
+ - Kubernetes Setup (before it does its job)
+	 - create the cluster and the node instances (worker + master nodes)
+	 - setup API server, kubulet and other kubernetes services/software on nodes
+	 - create other (cloud) provider resource that might be needed (e.g. Load Balancer, Filesystems)
+- Worker Node - like one computer/machine/virtual instance; it is managed by master node
+
+## Important Terms and Concepts
+- **Cluster** - set of Node machines which are running the Containerized Application (Worker Nodes) or control other Nodes (Master Node)
+- **Nodes** -  physical or virtual machine with a certain hardware capacity which hosts one or multiple Pods and communicates with the Cluster
+	- **Master Node** 
+		- cluster Control Plane, managing the Pods across Worker Nodes
+		- scheduler analyzes currently running Pods and finds the best Node for thenew Pod(s)
+	- **Worker Node** - Hosts Pods, running App Containers (+ resources)
+- **Pods** - hold the actual running App Containers + their required resources (e.g. volumes); a "shell" for a container- responsible for running and containing that container (+ any required config and volumes)
+- **Container** - normal (docker containers)
+- **Services** - a logical set (group) of Pods with a unique, Pod- and Container- independent IP address
+- **kubelet** - manages the pod and containers
+- **Replica** - instance of a pod/container (3 replicas meand that the same pod/container is running 3 times)
+
+# Installation
+kubectl (kube control tool loop) - tool for sending instructions to the cluster (e.g. a new deployment)
+- install minikube
+- install kubectl
+
+`minikube dashboard` - to see the kubernetes dashboard
+`minikube start` -  to initialize minikube, need to run before using kubectl
+`minikube status` - to check if the cluster is running
+
+## Objects
+**Pod**
+- smallest unit Kubernetes interacts with
+- contains and runs one or multiple containers (common is one container per pod)
+- contain shared resources (e.g. volumes) for all Pod containers
+- has a cluster-internal IP by default (containers inside a Pod can communicate via localhost)
+- designed to be ephemeral (temporary); kubernetes will start, stop, and replace them as needed
+- for pods to be managed by kubernetes, need a "controller" (e.g. a "deployment") first
+
+**Deployment**
+- can control one or more pods
+- you use deployment to set a desired state, kubernetes then changes the actual state (define which pods and containers to run and the number of instances)
+- can be paused, deleted, and rolled back
+- can be scaled dynamically (and automatically) (you can change the number of desired pods as needed)
+- it manage a pod for you, can also create multiple deployments
+
+**Service**
+- responsible for exposing pods to the cluster of externally
+- it groups pods with a shared IP (unchangeable)
+- it can allow external access to pods
+
+## Deployment
+### Imperative Approach
+- individual commands are executed to trigger certain kubernetes actions
+- comparable to using docker run only
+- `kubectl create deployment <name> --image=<dockerhubtag` - to create deployment
+	- Ex: `kubectl create deployment first-app --image=sofiacardenas/kub-first-app`
+- `kubectl get deployments` - to see all deployments in minkube demo cluster
+- `kubectl get pods` - to see the list of pods in the deployment
+- `kubectl expose` - exposes a pod created by a deployment by creating such a service 
+	- Ex: `kubectl expose deployment first-app --type=LoadBalancer --port=8080`
+- `kubectl get services` - see the list of services
+- `minikube service <servicename>` - access the service
+- `kubectl scale deployment/<deployment/servicename> --replicas=#` - to scale/run the same pod number of times
+	- Ex: `kubectl scale deployment/first-app --replicas-3`
+- `kubectl set` - to update an existing resource
+	- Ex: `kubectl set image deployment/first-app kub-first-app=sofiacardenas/kub-first-app:2`
+- `kubectl rollout status` - shows the progress of a rollout of a resource
+	- Ex: `kubectl rollout status deployment/first-app`
+- `kubcetl rollout undo deployment/<containername>` - to undo a deployment rollout
+	- Ex: `kubectl rollout undo deployment/first-app`
+- `kubectl rollout history deployment<containername>` - to see the deployment rollout history
+	- Ex: `kubectl rollout history deployment/first-app`
+	- Ex: `kubectl rollout history deployment/first-app --revision=3` - to see the details of that version
+	- Ex: `kubectl rollout undo deployment/first-app --to-revision=1` to directly go back to the version you want
+- `kubectl delete service <servicename>` - to delete service
+- `kubectl delete deployment <name>` - to delete a deployment
+- `kubectl get sc` - list all storage classes
+- `kubectl get pv` - list all persistent volumes
+
+### Declarative Approach
+- a config file is define and applied to change the desired state
+- comparable to using docker compose with compose files
+- `kubectl apply -f config.yaml`
+	- Ex: `kubectl apply -f=deployment.yaml`
+- `kubectl delete -f=config.yaml` - to delete a resources
+	- Ex: `kubectl delete -f=deployment.yaml -f=service.yaml`
+- `kubectl delete <selector/label> -l group=example` - to delete by selector or label
+	- `kubectl delete deployments,service -l group=example`
+
+Sample:
+deployment.yaml
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+	name: second-app-deployment
+spec:
+	replicas: 1
+	selector:
+		matchLabels:
+			app: second-app
+			tier: backend
+	template:
+		metadata:
+			labels:
+				app: second-app
+				tier: backend
+			spec:
+				containers:
+				- name: second-node
+				  image: sofiacardenas/kub-first-app:3
+				# - name: ...
+				# image: ..
+```
+
+service.yaml
+```
+apiVersion: v1
+kind: Service
+metadata:
+	name: backend
+spec:
+	selector:
+		app: second-app
+	ports:
+		- protocol: 'TCP'
+		  port: 80
+		  targetPort: 8080
+		# - protocol: 'TCP'
+		# port: 443
+		# targetPort: 443
+	type: LoadBalancer
+```
+
+"if you want to put service and deployment in the same file, it is a good practice to put service first, so that it will be the first to be created (it has selector)"
+
+## Kubernetes Volumes
+- Kubernetes needs to be configured to add volumes to our containers
+- supports many different drivers and types unlike in docker volumes which basically has no driver/type support
+- volumes are not necessarily persistent unlike in docker volumes which are persists until manually cleared; volumes are destroyed when a pod is removed if not persistent volume is used
+- normal volumes survive container restarts and removals; is not attached to container but attached to pod and pod lifecycle
+- kubernetes also has persistent volumes which are pod and node independent and will always persist even in shutdown of pods
+	- must create a persistent volume claim
+
+### Volume Types 
+emptyDir 
+- creates a new empty directory whenever the pod starts and it keeps the directory alive and filled with data as long as the pod is alive
+- containers can then write to this directory, and if the container is restarted or removed, the data survives
+- but if the pod is removed, this directory is also removed; and if the pod is recreated, a new empty directory is created
+```
+volumes:
+	- name: story-volume
+	  emptyDir: {}
+```
+
+hostPath
+- instead of the volume being attached to the pod, it i attached to a node so having replicas won't be a problem
+- hostPath partially works around that in "One-Node" environments
+- for single node testing only -- local storage is not supported in any way and will not wokr in a multi-node cluster
+```
+volumes:
+	- name: story-volume
+	  hostPath:
+		path: /data
+		type: DirectoryOrCreate
+```
+
+csi - container storage interface
+
+### Persistent Volume
+Structure
+- include spec 
+	- capacity
+		- storage
+	- volumeMode - Block or Filesystem (Block access storage are deployed in storage-are network(SAN), File access storage are consumed via network-attached storage (NAS))
+	- storageClassName - `kubectl get sc`
+	- accessModes
+		- ReadWriteOnce - this volume can be mounted as a read-write volume by a single node (can be multiple pods but need to be on same node)
+		- ReadOnlyMany - it's read-only but can be claimed by multple nodes (multiple pods on different nodes can claim this)
+		- ReadWriteMany - mounted as read-write but can be claimed by multiple nodes (multiple pods on different nodes can claim this)
+	- its path (example: hostPath)
+
+create persistent volume claim
+sample yaml
+```
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+	name: host-pvc
+spec:
+	volumeName: host-pv # Persistent Volume name
+	accessModes:
+		- ReadWriteOnce
+	storageClassName: standard
+	resources: # counterpart of capacity in PV
+		requests:
+			storage: 1Gi
+```
+
+now to connect to pvc, instead of the path, indicate the persistent volume claim in the volumes part in the deployment.yaml
+```
+			volumes:
+				- name: story-volume
+			persistentVolumeClaim:
+				claimName: host-pvc
+```
+
+**Storage Classes** - is template/profile that describes how storage should be created for you. Kubernetes doesn't care what "class" means- it just follows the rules the admin define
+
+Think of it like
+**PVC = the request form** (“I need a place to store data”)  
+**StorageClass = the type of storage** (“make it fast, backed up, and encrypted”)  
+**Provisioner = the machine that actually creates it for you**
+
+now apply both pv and pvc
+`kubectl apply -f=host-pv.yaml`
+`kubectl apply -f=host-pv.yaml`
 

@@ -107,3 +107,67 @@ Jan 8
 Jan 9
 - learn docker in udemy: Module intro (Deploying Docker Containers); From development to production
 - setup ROS2 in another laptop as my laptop was being setup by the IT for dual booting of Linux and Windows
+
+Jan 12
+- setup all the software programs needed (vscode, etc.) as my laptop was now returned to me (now with dual booting of linux and windows)
+- setup ROS2 again
+- learn ros in udemy: Continued the Turtle Project (Created the controller script- with the objective of turtle going to the target position)
+
+Jan 13
+- learn ros in udemy: Completed the Turtle Project
+- Created a turtle spawner script which includes methods for catching the turtle and removing the catched turtle as well as catching the closest spawned turtle
+- Created a yaml and launch file for the turtle project
+
+Jan 14
+- installed and setup Docker Desktop
+- Installed Edge
+- explored trossen-ros documentation
+- researched on how to dockerize ros sample project script
+
+Jan 15 absent
+
+Jan 16
+-  continued researching and experimenting on how to dockerize the ros turtle project
+-  created a dockerfile for the turtle project
+
+Jan 19
+- setup git and github
+- setup docker engine
+- successfully dockerized the turtle project (dockerfile only)
+- created a dockerfile for old_ocr (build an image and container)
+- created a docker compose file for old_ocr
+
+Jan 20
+- continued dockerizing old_ocr
+- added a function that checks if database contains data already if not insert the data from csv files
+- learn docker on udemy: Deployment process & providers; Getting started with an example; Bind mounts in production; Intro to AWS & EC2
+
+Jan 21
+- learn docker on udemy: Connecting to an EC2 instance; Installing docker on VM; Pushing our local image to cloud; Running & publishing the app on EC2; Managing & updating the container/images; Disadvantages of current approach; From manual deployment to managed services; Deploying with AWS ECS; More on AWS; Updating managed containers; Preparing a multi-container app; Configuring nodejs backend container; Deploying a second container & load balancer; Using a load balancer for a stable domain
+- setup AWS EC2
+- setup a cluster and task in AWS ECS
+
+Jan 22
+- learn docker on udemy: Using EFS volumes with ECS; Our current architecture; Important consideration for databases & containers; Moving to MongoDB Atlas
+- continued exploring the AWS ECS (learning how to correctly create a cluster, task, service, instance, target group, security group)
+- added a volume(EFS) for the created task in AWS ECS
+- setup Mongo Atlas
+
+Jan 23
+- learn docker on udemy: Using Mongo Atlas in production; Updated & targeted architecture; Understanding a common problem; Creating a build-only container; Intro to multi-stage build; Building a multi-stage image; Deploying a standalone frontend app; Development vs production; Understanding multi-stage building targets; Beyond AWS; Module summary (Deploying docker container); Module intro (Docker & Container Summary); Images & containers; Key commands; Data, volumes, & networking, Docker compose; Local vs remote; Deployment; Module intro (Kubernetes); More problems with manual deployment; Why kubernetes; Architecture & core concepts; Kubernetes will not manage infrastracture; Closer look at the worker nodes; Closer look to master node; Important terms & concepts; Module intro (Kubernetes in action); Kubernetes does not manage infrastracture; Required setup & installation steps; Kubernetes setup; Understanding kubernetes objects; Deployment object
+- setup minikube and kubectl
+
+Jan 26
+- learn docker on udemy:  Deployment (using imperative approach); Behind the scenes of kubectl; Service object; Exposing a deployment with a service; Restarting containers; Scaling in action; Updating deployments; Deployment rollbacks & history; Imperative vs declarative approach; Creating a deployment config file(declarative approach);  Adding pod & container specs; Working with labels & selectors; Creating a service declaratively: Updating & deleting resources; Multiple vs single config files; More on labels & selectors; Liveness probe; Closer look to config options; Summary(Kubernetes core concepts); Module intro(Managing data & volumes with kubernetes); Starting project; Kubernetes & volumes; Creating a new deployment & service; Getting started with kubernetes volumes; emptyDir type; hostPath type; CSI type; Volumes to persistent volumes
+- learn about Moving to Containers with AWS ECS on AWS Skill Builder
+- learn blockly
+
+Jan 27
+- learned how to operate the robot arm using blockly
+- created a simple pick and place loop in blockly
+- created a ros2 service and client script for the generated pick and place script from blockly
+
+Jan 28
+- completed the ros2 service and client script for the generated pick and place script from blockly
+- operated the robot arm using the created ros2 service and client script
+- learn docker on udemy: Defining persistent volume; Creating a persistent volume claim; Using a claim in a pod; Volumes vs persistent volumes; Using environment variables; 
