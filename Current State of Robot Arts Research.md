@@ -38,55 +38,72 @@
 - less than the cost of a new car (~$20K–30K) once it reached a full-scale production
 
 
-## Equipment Needed
-
-
-## Advantage
-
-
-## Disadvantage
-
 
 
 # Figure (01, 02, 03) 
+- currently in pilot deployments
+- Figure 03 (Height: 5'8, Weight: 61Kg, Payload: 20Kg, Runtime: 5hr, Speed: 1.2m/s)
+- plans to mass-produce 100,000 humanoids by 2027
+- Figure 01 (Arms: 7 dof, Waist: 3 dof, Legs/Ankle/Foot: 6 dof, Head: 0 dof, Hand: 6 dof; four fingers)
 
 ## Where it is used
 - partners with BMW and was pilot tested in their factories (completed various assembly tasks)
 
 ## Raw data for AI Training (or specify what the dataset format is e.g. Lerobot)
+- multi-robot and multi-operator dataset of teleoperated behaviors
 
 
 ## Type of AI
-
+- Reinforcement Learning for its locomotion (walking)
+- Uses Isaac Sim for training and testing using synthetic data
+- Uses its own Vision Language Action (Helix) for language interpretation and visual input and make real-time action decisions
+	- This is trained with teleoperation data
 
 ## Price
+- no official price but speculated to be around $50,000 per unit
+- estimated to be about $20,000 once in production stage
 
 
-## Equipment Needed
 
-
-## Advantage
-
-
-## Disadvantage
-
-
-# Digit (Agility Robot)
+# Reachy Mini 2
+- 3 dof for neck and wrist, 2 dof in shoulders and elbows
+- 18 DoF (Arms: 7 DoF x 2 — made of parallel joints 2 DoF x 2 & 3 DoF x 1); Neck: 3 DoF; omnidirectional base)
+- one arm can lift up to 3kg
+- Height: 166 cm, Speed: 3km/h, Weight: 50kg. Width: 60cm
+- RGB cameras for vision. RGB-D camera for depth perception, Lidar for navigation, and Hall sensors and IMU on each wheel of the mobile base. Two lavalier professional microphones fitted in robot's antennas; custom-built with a high-quality amplifier
 ## Where it is used
 
 ## Raw data for AI Training (or specify what the dataset format is e.g. Lerobot)
-
+- recorded trajectory [data](https://docs.pollen-robotics.com/developing-with-reachy-2/basics/7-record-replay-trajectories/)
 
 ## Type of AI
-
+Imitation Learning (Teleoperation)
+- Compatible with Meta Quest 2 and 3
 
 ## Price
+- No official pricing for reachy 2
+- For reference, reachy mini lite = $299 (usb connected; external compute), reachy mini = $499 (wireless; on-board compute)
+- $78,000
 
 
-## Equipment Needed
+
+# Inspire Dexterous Hand
+$6,900
 
 
-## Advantage
+# Apple Vision
+train and control robots [pdf](https://younghyopark.me/data/using_vision_pro_to_control_and_train_robots.pdf) and [repository](https://github.com/Improbable-AI/VisionProTeleop?tab=readme-ov-file#recording--cloud-storage)
 
+Recording
+- Video file (H.264/H.265 encoded)
+- Tracking data (JSON format with all hand/head poses)
+- Metadata (timestamps, calibration info, session details)
+- Simulation data (if using MuJoCo/IsaacLab streaming)
 
-## Disadvantage
+# Unitree
+## Dataset
+- lerobot format [sample](https://huggingface.co/datasets/unitreerobotics/G1_DualRobot_Clean_Table)
+
+## Training
+- train using Isaac Sim (digital twin of the robot observes human movements through motion/video data and reinforcement learning. The learned behaviors are then transferred to the physical robot via Sim to Real)
+- Learning methods include imitation learning and reinforcement learning with Unitree's UnifoLM (Unified Large Model) framework

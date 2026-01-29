@@ -170,4 +170,9 @@ Jan 27
 Jan 28
 - completed the ros2 service and client script for the generated pick and place script from blockly
 - operated the robot arm using the created ros2 service and client script
-- learn docker on udemy: Defining persistent volume; Creating a persistent volume claim; Using a claim in a pod; Volumes vs persistent volumes; Using environment variables; 
+- learn docker on udemy: Defining persistent volume; Creating a persistent volume claim; Using a claim in a pod; Volumes vs persistent volumes; Using environment variables
+- researched for
+
+Jan 29
+- researched for
+- learn docker on udemy: Environment variables & configmaps; Summary (Data & volumes with kubernetes); Intro (Kubernetes networking); Starting project; 

@@ -27,3 +27,12 @@
 
 - [ ] other ways beside imitation learning {preferred: (nvidia or oculus)}
 	- look for alternatives on how to train a robot arm (ex: Reinforcement Learning, Imitation Learning, utilizing Nvidia Products, Apple Vision)
+
+
+
+- [ ] research how we will align our AI/software development to the current state of the art robots
+	- [ ] research whether robot arms (like trossen) is still effective despite having humanoids in the future
+
+for humanoid
+- what data do they need to train their AI model? Do they use an existing format (e.g. Lerobot)?
+- Do they use Imitation Learning? Reinforcement Learning?

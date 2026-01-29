@@ -527,6 +527,7 @@ kubectl (kube control tool loop) - tool for sending instructions to the cluster 
 - `kubectl delete deployment <name>` - to delete a deployment
 - `kubectl get sc` - list all storage classes
 - `kubectl get pv` - list all persistent volumes
+- `kubectl get configmap` - list all configmap
 
 ### Declarative Approach
 - a config file is define and applied to change the desired state
