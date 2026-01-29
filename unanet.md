@@ -175,4 +175,4 @@ Jan 28
 
 Jan 29
 - researched for
-- learn docker on udemy: Environment variables & configmaps; Summary (Data & volumes with kubernetes); Intro (Kubernetes networking); Starting project; 
+- learn docker on udemy: Environment variables & configmaps; Summary (Data & volumes with kubernetes); Intro (Kubernetes networking); Starting project; Creating first deployment; Another look at services 
