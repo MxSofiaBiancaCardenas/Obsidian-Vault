@@ -477,6 +477,8 @@ kubectl (kube control tool loop) - tool for sending instructions to the cluster 
 `minikube dashboard` - to see the kubernetes dashboard
 `minikube start` -  to initialize minikube, need to run before using kubectl
 `minikube status` - to check if the cluster is running
+`minikube service <servicename>` - access the service
+`minikube service list` - list all services
 
 ## Objects
 **Pod**
@@ -510,7 +512,6 @@ kubectl (kube control tool loop) - tool for sending instructions to the cluster 
 - `kubectl expose` - exposes a pod created by a deployment by creating such a service 
 	- Ex: `kubectl expose deployment first-app --type=LoadBalancer --port=8080`
 - `kubectl get services` - see the list of services
-- `minikube service <servicename>` - access the service
 - `kubectl scale deployment/<deployment/servicename> --replicas=#` - to scale/run the same pod number of times
 	- Ex: `kubectl scale deployment/first-app --replicas-3`
 - `kubectl set` - to update an existing resource
@@ -528,6 +529,7 @@ kubectl (kube control tool loop) - tool for sending instructions to the cluster 
 - `kubectl get sc` - list all storage classes
 - `kubectl get pv` - list all persistent volumes
 - `kubectl get configmap` - list all configmap
+- `kubectl get services` or `kubectl get svc` - list all services
 
 ### Declarative Approach
 - a config file is define and applied to change the desired state
@@ -619,6 +621,26 @@ volumes:
 
 csi - container storage interface
 
+Use **emptyDir** when…
+- You don’t care if data disappears
+- You just need scratch space, cache, temp files
+- Containers in the same pod share files
+- Example: build artifacts, ML temp data, sidecar sharing logs
+Pod dies → data gone → fine 
+
+Use **hostPath** when…
+- You need something from the node itself
+- Logs from `/var/log`
+- Access to `/dev`, Docker socket, node agents
+- Mostly for **Daemons, agents, debugging**, not apps
+Pod must run on _this_ node to see the data
+
+Use **CSI (EBS/EFS via EKS)** when…
+- Data must survive pod restarts, rescheduling, node death
+- You are running databases, uploads, user data, stateful apps
+- You want proper cloud storage
+Pod dies → new pod mounts same volume → data still there
+
 ### Persistent Volume
 Structure
 - include spec 
@@ -668,3 +690,73 @@ now apply both pv and pvc
 `kubectl apply -f=host-pv.yaml`
 `kubectl apply -f=host-pv.yaml`
 
+
+## Services
+- mechanism to expose applications both internally and externally
+### Types of Services
+1. **Cluster IP**
+	- default, an address that can be used inside the cluster
+	- creates a connection using an internal Cluster IP address and a port
+	- only works internally and won't work outside
+2. **NodePort**
+	- it exposes a port in each node
+	- preferred element for non-HTTP communication
+	- still need to access each of the nodes separately
+3. **LoadBalancer**
+	- creates an outside available IP address (use this if you need outside world access to the services and its pods)
+	- automatically distributes incoming requests across all ports no matter on which node they run
+	- creates a service like ClsuterIP and opens a port in every node like NodePort
+
+# AWS EKS
+## Creating EKS Cluster
+for custom configuration
+- create Cluster IAM role, choose EKS-Cluster
+- for networking, create stack? i created a vpc instead
+- for cluster endpoint access, choose public and private
+- configure observability, click next
+- don't select anything for add ons
+- review and create, this will only in creating status, need to configure aws first
+- need to install aws cli and configure it by entering the Access key ID, Secret access key
+- find the .kube folder then create a copy of the config file(this is how kubectl knows how to communicate to minikube but we want it to communicate now with aws) and name it config.minikube
+- download your access key from security credentials then run `aws configure` then enter your AWSAccessKeyID, AWSSecretKey
+- then run this `aws eks --region <your_region> update-kubeconfig --name <clustername>` Ex: `aws eks --region ap-southeast-2 update-kubeconfig --name kub-dep-demo`
+- if can't connect to dbatlas, create a new cluster
+## Creating Cluster IAM role
+- click the create recommended role
+- choose AWS service
+- in Service or use case, choose EKS cluster
+- add the needed permission policies and trust policy
+## Creating Stack
+- provide stack name, then leave all the default parameters and stack options
+## Creating VPC
+- select vpc and more
+- then provide a name for the tag then leave all the default options
+## Add Node Groups
+- provide a name
+- create IAM role
+	- choose AWS service for Trusted entity type, then EC2 for Use Case
+	- in permission policies, add AmazonEKSWorkerNodePolicy, AmazonEKS_CNI_Policy, AmazonEC2ContainerRegistryReadOnly
+	- provide a role name
+- in node group compute config, select the cheapest option (t3.small; don't use micro)
+- select ONLY THE PRIVATE subnets in your vpc
+- enable the auto-assign public IPv4 address for the subnets
+1. **Configuration**:
+    
+    - **Name**: demo-dep-node-v2
+    - **Instance type**: **t3.small**
+    - **AMI type**: AL2023_x86_64_STANDARD
+    - **Capacity type**: ON_DEMAND
+2. **Scaling**:
+    
+    - **Desired size**: 2
+    - **Minimum size**: 1
+    - **Maximum size**: 3
+
+CSI volume type is useful for aws
+
+## Create EFS
+- before creating efs, create security group first
+- select the vpc of your project
+- for inbound type, select NFS, for inbound source, select custom and enter the CIDR blocks from your vpc's IPv4 CIDR 
+- file system settings, choose bursting for throughput mode
+- network access, choose your vpc and remove the default security groups and replace it with what you created
