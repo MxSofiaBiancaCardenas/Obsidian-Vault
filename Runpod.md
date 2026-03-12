@@ -30,19 +30,18 @@ update-locale LANG=en_US.UTF-8
 
 # Environment
 
-```jsx
+```
 python -m venv  --system-site-packages venv
 ```
 
-```jsx
+```
 source ./venv/bin/activate
 ```
 
 # LOCAL TO RUNPOD
-
 ## 1. runpodctl
 - [Installation instructions](https://docs.runpod.io/runpodctl/overview#linux)
-- quick, easy, preferrably small to medium files
+- quick, easy, preferably small to medium files
 - in terminal
 - need to [install](https://docs.runpod.io/runpodctl/overview) runpodctl cli in local first to communicate with it through your local terminal
 
@@ -80,7 +79,7 @@ use `-r` for recursive copying
 **To send a DIRECTORY (run in your LOCAL terminal)**
 Transfer directory contents only (note the trailing slash):
 	`rsync -avz -e "ssh -p 43201" ~/documents/example_dir/ root@194.26.196.6:/root/example_dir/`
-
+  
 Transfer the directory itself (no trailing slash):
 	`rsync -avz -e "ssh -p 43201" ~/documents/example_dir root@194.26.196.6:/root/`
 

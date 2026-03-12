@@ -45,3 +45,7 @@
 - The `gripper_controller` is a parallel_gripper_action_controller/GripperActionController that allows you to open and close the gripper.
 - The `joint_state_broadcaster` is a joint_state_broadcaster/JointStateBroadcaster node that publishes the joint states of the arm and gripper.
 
+
+```
+source ~/ros2_tr_ws/install/setup.bash
+```

@@ -41,44 +41,71 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dataset Format.md",
+                "file": "Dataset.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dataset Format"
+              "title": "Dataset"
             }
           },
           {
-            "id": "5eb8fdbbad0cbb30",
+            "id": "01852514d85cf163",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Trossen Lerobot.md",
+                "file": "Making Environment in Ubuntu.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Trossen Lerobot"
+              "title": "Making Environment in Ubuntu"
             }
           },
           {
-            "id": "d83df60cf0313b07",
+            "id": "9a5f59ce8af28834",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ROS (ROS 2).md",
+                "file": "Runpod.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ROS (ROS 2)"
+              "title": "Runpod"
+            }
+          },
+          {
+            "id": "5310cd7b59de698a",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Trossen Isaac (using runpod).md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Trossen Isaac (using runpod)"
+            }
+          },
+          {
+            "id": "4a184e9dab5d57b6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Trossen Mujoco.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Trossen Mujoco"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -110,7 +137,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "trossen mujoco",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -228,37 +255,37 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "319d401f715e637b",
+  "active": "6fc44c0563e05dc8",
   "lastOpenFiles": [
-    "Tasks.md",
-    "Dataset Format.md",
-    "ROS (ROS 2).md",
-    "Trossen Lerobot.md",
+    "Trossen Mujoco.md",
     "unanet.md",
+    "Trossen Isaac (using runpod).md",
+    "Dataset.md",
+    "Tasks.md",
+    "SBMA ID.md",
+    "Making Environment in Ubuntu.md",
+    "Runpod.md",
+    "Robot Arm Training.md",
+    "Trossen Isaac.md",
+    "valid id number.md",
+    "Azure Blob Storage.md",
+    "ROS2 Trossen.md",
+    "ROS (ROS 2).md",
+    "ROS2 Action and ros2_control.md",
+    "Current State of Robot Arts Research.md",
+    "Trossen Lerobot.md",
+    "Jetson Orin Nano.md",
     "Lerobot.md",
     "Untitled.md",
-    "Robot Arm Training.md",
     "Pasted image 20260102080618.png",
     "Pasted image 20251119145716.png",
     "Pasted image 20251120144753.png",
     "Pasted image 20251120145008.png",
-    "ROS2 Action and ros2_control.md",
     "ROS2 TF | URDF | RViz.md",
-    "Runpod.md",
     "Docker.md",
-    "Current State of Robot Arts Research.md",
-    "ROS2 Trossen.md",
-    "valid id number.md",
     "Excalidraw/Drawing 2026-01-29 13.56.59.excalidraw.md",
     "Drawing 2026-01-28 13.12.06.excalidraw.md",
     "Terminal Commands.md",
-    "Pick and Place.md",
-    "robot_interfaces.md",
-    "Dockerizing.md",
-    "AWS.md",
-    "first stage.md",
-    "Keys.md",
-    "().md",
-    "[Azure.md"
+    "Pick and Place.md"
   ]
 }

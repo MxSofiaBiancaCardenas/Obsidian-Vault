@@ -462,3 +462,7 @@ Model Weights File Formats in Machine Learning [article](https://learnopencv.com
 
 runpod 
 [How Do I Transfer Data Into My Runpod? | Runpod Blog](https://www.runpod.io/blog/transfer-data-into-runpod)
+
+
+
+https://www.linkedin.com/posts/arpitgupta_a-400-gripper-is-quietly-changing-how-we-activity-7402154267765055488-L6YV

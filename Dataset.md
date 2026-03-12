@@ -471,7 +471,65 @@ cd lerobot2rlds && bash convert.sh
 
 
 # Rosbag to Lerobot
+- Github [link](https://github.com/konu-droid/ros2bag_lerobot)
 
+**Prerequisites:** Your ROS2 bag **must** contain messages on the topics specified in the configuration, particularly:
+- `STATE_TOPIC` (e.g., `/joint_states`) for robot joint positions/velocities.   
+- `ACTION_TOPIC` (e.g., `/joint_command`) for the commands sent to the robot.
+- `IMAGE_TOPIC` (e.g., `/rgb`) for visual observations.
+- `TF_TOPIC` / `TF_STATIC_TOPIC` (e.g., `/tf`, `/tf_static`) for coordinate frame information, if relevant. 
+- `TASK_DESCRIPTION_TOPIC` (e.g., `/task`)` topic for task descriptions.
 
 # Rosbag to RLDS
-- Github [Link](https://github.com/arpitg1304/forge/tree/main)
+- Forge github [Link](https://github.com/arpitg1304/forge/tree/main)
+
+           TO →
+FROM ↓     RLDS   LeRobot   RoboDM
+─────────────────────────────────
+RLDS               -              ✓                ✓
+LeRobot        ✓             -                 ✓
+RoboDM        ✓            ✓                -
+Zarr                 ✓            ✓               ✓
+HDF5              ✓            ✓               ✓
+Rosbag           ✓           ✓                ✓
+
+## Basic Commands
+**Basic inspection**
+```
+forge inspect /path/to/dataset
+```
+
+**Basic conversion**
+```
+forge convert /path/to/input /path/to/output --format lerobot-v3
+```
+Target formats:
+- `lerobot-v3` - LeRobot v3 (recommended for HuggingFace)
+- `rlds` - RLDS/TensorFlow Datasets
+- `robodm` - RoboDM .vla format (up to 70x compression)
+
+**View a dataset**
+```
+forge visualize /path/to/dataset
+```
+
+**Basic quality report**
+```
+forge quality /path/to/dataset
+```
+
+**Basic statistics**
+```
+forge stats /path/to/dataset
+```
+
+**Verify conversion quality**
+```
+# Compare original vs converted
+forge visualize original_dataset/ --compare converted_dataset/
+
+# Check statistics match
+forge stats original_dataset/ --output original.json
+forge stats converted_dataset/ --output converted.json
+diff original.json converted.json
+```

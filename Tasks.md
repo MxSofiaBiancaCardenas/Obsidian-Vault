@@ -70,9 +70,12 @@ snapshot_download(
 - [x] Learn uv
 - [x] Lerobot
 - [x] RLDS
-- [ ] Rosbag
+- [x] Rosbag
 - [x] Any4lerobot (lerobot to rlds)
-- [ ] Rosbag to lerobot
+- [x] Rosbag to lerobot
 - [ ] Azure blob
 - [x] Runpod
+- [ ] try training trossen using the mock data converted using forge
 - [ ] Jetson Orin
+- [ ] CAD to URDF
+- [ ] Isaac Sim
