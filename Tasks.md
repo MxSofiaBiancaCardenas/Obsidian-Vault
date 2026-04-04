@@ -1,3 +1,4 @@
+# 1
 - [x] Generate synthetic data for [[NLP]] training (organization, names)
 	- Filipino names {1000/1000}
 	- English names {1040/1040}
@@ -24,7 +25,7 @@
 
 
 
-
+# 2
 1. **Learn uv**: [https://www.youtube.com/watch?v=AMdG7IjgSPM](https://www.youtube.com/watch?v=AMdG7IjgSPM)
 2. **The Dataset Format** (Lerobot, RLDS, using Rosbag (please practice), and the conversion of Lerobot to another format)
     1. Rosbag: [https://docs.ros.org/en/jazzy/Tutorials/Advanced/Recording-A-Bag-From-Your-Own-Node-Py.html](https://docs.ros.org/en/jazzy/Tutorials/Advanced/Recording-A-Bag-From-Your-Own-Node-Py.html)
@@ -66,7 +67,7 @@ snapshot_download(
     4. Isaac Sim (least priority)
 7. **Docker, Kubernetes, AWS in Udemy**
 
-
+# Current tasks
 - [x] Learn uv
 - [x] Lerobot
 - [x] RLDS
@@ -77,5 +78,7 @@ snapshot_download(
 - [x] Runpod
 - [ ] try training trossen using the mock data converted using forge
 - [ ] Jetson Orin
-- [ ] CAD to URDF
+- [x] CAD to URDF
 - [ ] Isaac Sim
+- [ ] Configure training script and model inference (lerobot)
+

@@ -36,73 +36,31 @@
             }
           },
           {
-            "id": "319d401f715e637b",
+            "id": "d9346982e45e4255",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Dataset.md",
+                "file": "ROS2 Moveit | TF | URDF | RViz.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Dataset"
+              "title": "ROS2 Moveit | TF | URDF | RViz"
             }
           },
           {
-            "id": "01852514d85cf163",
+            "id": "eaa63116418e2c11",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Making Environment in Ubuntu.md",
+                "file": "Trossen Lerobot.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Making Environment in Ubuntu"
-            }
-          },
-          {
-            "id": "9a5f59ce8af28834",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Runpod.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Runpod"
-            }
-          },
-          {
-            "id": "5310cd7b59de698a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Trossen Isaac (using runpod).md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Trossen Isaac (using runpod)"
-            }
-          },
-          {
-            "id": "4a184e9dab5d57b6",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "Trossen Mujoco.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Trossen Mujoco"
+              "title": "Trossen Lerobot"
             }
           }
         ]
@@ -137,7 +95,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "entry",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -257,23 +215,27 @@
   },
   "active": "6fc44c0563e05dc8",
   "lastOpenFiles": [
-    "Trossen Mujoco.md",
+    "ROS2 Moveit | TF | URDF | RViz.md",
+    "Trossen Lerobot.md",
     "unanet.md",
-    "Trossen Isaac (using runpod).md",
-    "Dataset.md",
     "Tasks.md",
+    "Terminal Commands.md",
+    "ROS2 Action and ros2_control.md",
+    "Dataset.md",
+    "ROS (ROS 2).md",
+    "Trossen SDK.md",
+    "Trossen Isaac (using runpod).md",
+    "ROS2 Moveit.md",
+    "Trossen Mujoco.md",
+    "valid id number.md",
     "SBMA ID.md",
     "Making Environment in Ubuntu.md",
     "Runpod.md",
     "Robot Arm Training.md",
     "Trossen Isaac.md",
-    "valid id number.md",
     "Azure Blob Storage.md",
     "ROS2 Trossen.md",
-    "ROS (ROS 2).md",
-    "ROS2 Action and ros2_control.md",
     "Current State of Robot Arts Research.md",
-    "Trossen Lerobot.md",
     "Jetson Orin Nano.md",
     "Lerobot.md",
     "Untitled.md",
@@ -281,11 +243,7 @@
     "Pasted image 20251119145716.png",
     "Pasted image 20251120144753.png",
     "Pasted image 20251120145008.png",
-    "ROS2 TF | URDF | RViz.md",
     "Docker.md",
-    "Excalidraw/Drawing 2026-01-29 13.56.59.excalidraw.md",
-    "Drawing 2026-01-28 13.12.06.excalidraw.md",
-    "Terminal Commands.md",
-    "Pick and Place.md"
+    "Excalidraw/Drawing 2026-01-29 13.56.59.excalidraw.md"
   ]
 }

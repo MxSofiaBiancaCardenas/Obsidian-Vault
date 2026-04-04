@@ -132,11 +132,36 @@ Gripper Pick Quat: [ 0.65328148 -0.27059805 -0.27059805  0.65328148]
 
 
 mocap resting pose (left pos, left quat)
+```
 Left: ( 0.405  -0.7543  1.1335) (-0.70710678  0.          0.         -0.70710678)
 Right: (0.75   -0.7543  1.1335) (0.70710678 0.         0.         0.70710678)
+```
 
+updated mocap resting pose
+```
+mocap_left  pos : [0.405 0.13203755 1.37955832]
+mocap_left  quat: [-7.07106781e-01 5.55111512e-17 -5.55111512e-17 -7.07106781e-01]
+mocap_right pos : [0.75 0.13203755 1.37955832]
+mocap_right quat: [7.07106781e-01 -5.55111512e-17 5.55111512e-17 7.07106781e-01]
+```
 
+```
+link_6 left  pos after FK: [ 0.405  -0.0363  1.1335]
+link_6 right pos after FK: [ 0.75   -0.0363  1.1335]
+```
 
+```
+# left arm
+
+np.copyto(physics.data.mocap_pos[0], [0.405, 0.13203755, 1.37955832])
+np.copyto(physics.data.mocap_quat[0], [-0.70710678, 0, 0, -0.70710678])
+
+# right arm
+np.copyto(physics.data.mocap_pos[1], [0.75, 0.13203755, 1.37955832])
+np.copyto(physics.data.mocap_quat[1], [0.70710678, 0, 0, 0.70710678])
+```
+
+**PIPELINE:**
 ee_sim_env_downdraft
 - downdraft -> follower_mocap -> scene_mocap_downdraft 
 sim_env_downdraft
@@ -273,3 +298,28 @@ Rear panel rotation matrix:
 
 
 include depth data/spatial data
+
+```
+step = 880
+box_pose = array([ 0.6326262 , -0.35418453,  1.11228994,  0.97255356,  0.06520675,
+       -0.22335122,  0.00137496])
+```
+
+```
+step = 900
+box_pose = array([ 0.6333839 , -0.36237854,  1.12523647,  0.96405806,  0.06209325,
+       -0.25655891, -0.0302325])
+       
+t=900 box_xyz=[ 0.63342371 -0.36287335  1.12601428]
+```
+
+
+```
+<body name="Table_Assy_Chute_01" pos="0.08082437029044659 -1.4210854715202004e-16 0.400999999999965" euler="3.1415926535897922 -1.5707963267948946 0">
+
+<geom name="Table_Assy_Chute_01_geom" type="mesh" mesh="Table_Assy_Chute_01" pos="0 0 0" euler="0 0 0" contype="0" conaffinity="0"/>
+
+<geom name="Table_Assy_Chute_01_col" type="box" size="0.05 0.05 0.005" pos="0 0 0" contype="1" conaffinity="1"/>
+
+<inertial mass="0.40162002519738565" pos="0.05772619690397901 0.09360286537352258 0.6484517705304826" fullinertia="0.005361750452761825 0.007420254096579313 0.002829995039988406 -0.0004265341319401823 0.000835543411297146 0.0006737716338254691" />
+```
