@@ -111,3 +111,16 @@ April 2
 - reviewed trossen's documentation for its lerobot integration (trossen ai configuration, teleoperation, record episodes, visualize, training and evaluating a policy)
 - reviewed trossen's repository for its lerobot integration
 - learn c++ on udemy: Section overview; Overview of codelite interface
+
+April 6
+- helped in unboxing the trossen robot arms
+- helped in setting up the hardware setup of trossen robot arms
+- helped in setting up and configuring the software setup of trossen robot arms
+
+April 7
+- continued setting up and configuring the software setup of trossen robot arms
+- helped in running the trossen demo scripts
+- helped in setting up the lerobot plugins(lerobot installation, trossen ai configuration, teleoperation, record episiodes, visualize, replaying and episode)
+
+April 8
+- helped in reorganizing the hardware setup of trossen robot arms and downdraft
