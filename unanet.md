@@ -124,3 +124,19 @@ April 7
 
 April 8
 - helped in reorganizing the hardware setup of trossen robot arms and downdraft
+- backed up my local files to one drive as the laptop assigned to me will be changed to another one with GPU
+- explored trossen's lerobot integration (teleoperation)
+
+April 10
+- attended a meeting for mailroom discussion and updates
+- continued exploring trossen's lerobot integration (teleoperation, record episodes, visualize, replaying an episode)
+- pushed the recorded sample dataset to huggingface
+- started setting up the lerobot training inside runpod
+
+April 11
+- explored trossen's lerobot integration (training)
+- continued setting up the lerobot training inside runpod
+- explored if val/loss is supported by lerobot
+- helped in reorganizing the hardware setup of the one pair of leader and follower
+- recorded sample dataset (20 episodes)
+- started training the recorded dataset inside runpod

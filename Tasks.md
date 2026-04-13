@@ -81,4 +81,4 @@ snapshot_download(
 - [x] CAD to URDF
 - [ ] Isaac Sim
 - [ ] Configure training script and model inference (lerobot)
-
+- [ ] integrate buzzer arduino code inside leader script

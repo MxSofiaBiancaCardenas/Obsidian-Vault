@@ -3,7 +3,7 @@
 - Lerobot Fork Github [Link](https://github.com/Interbotix/lerobot)
 - Lerobot Fork Documentation [Link](https://docs.trossenrobotics.com/trossen_arm/main/tutorials/lerobot.html)
 
-Teleoperate
+**Teleoperate**
 ```
 uv run lerobot-teleoperate \
     --robot.type=widowxai_follower_robot \
@@ -18,3 +18,18 @@ uv run lerobot-teleoperate \
     --display_data=true
 ```
 
+
+**Record**
+```
+cd lerobot_trossen /
+source .env
+```
+
+```
+export HUGGINGFACE_TOKEN=${HF_TOKEN}
+export HF_USER=${HUGGINGFACE_TOKEN}
+```
+
+if you did uv sync
+- `uv pip uninstall torch torchvision torchaudio`
+- `uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/wh1/cu121`
