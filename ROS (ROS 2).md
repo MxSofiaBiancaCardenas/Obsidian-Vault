@@ -62,7 +62,6 @@ touch <filename>.cpp
 then same process of build-source-run with python
 
 
-
 # Create Workspace
 ```
 mkdir <name_ws>

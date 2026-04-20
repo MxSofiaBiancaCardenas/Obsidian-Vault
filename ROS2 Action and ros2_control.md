@@ -1,3 +1,129 @@
+# ROS 2 Action 
+
+## Python
+### Create an Action Definition
+
+**Create a Custom Interface**
+Create a package for interfaces (if you haven't) inside src
+```
+ros2 pkg create robot_interfaces
+```
+
+```
+rm -rf include/ src/
+```
+
+```
+mkdir msg srv action
+```
+
+For example
+CountUntil.action
+```
+# Goal
+int64 target_number
+float64 period
+---
+# Result
+int64 reached_number
+---
+# Feedback
+int64 current_number
+```
+
+Add these line in package.xml
+```
+<test_depend>ament_lint_auto</test_depend>
+<test_depend>ament_lint_common</test_depend>
+
+# ADD THESE LINE
+<buildtool_depend>rosidl_default_generators</buildtool_depend>
+<exec_depend>rosidl_default_runtime</exec_depend>
+<member_of_group>rosidl_interface_package</member_of_group>
+```
+
+Then remove the build testing block and add these lines
+```
+# find dependencies
+find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+
+rosidl_generate_interfaces(${PROJECT_NAME}
+"action/ActionName.action"
+)
+
+ament_export_dependencies(rosidl_default_runtime)
+```
+
+### Create a package (for your Action Server-Client)
+Create a package inside src
+```
+ros2 pkg create actions_py --build-type ament_python --dependencies rclpy robot_interfaces
+```
+
+### Create Action Server
+Create your script inside ros2_ws/src/actions_py/actions_py/ 
+```
+touch count_until_server.py
+```
+
+Make it executable
+```
+chmod +x count_until_server.py
+```
+
+Then write the python OOP template in server script 
+Sample server script
+```
+#!/usr/bin/env python3
+import time
+import rclpy
+from rclpy.node import Node
+from rclpy.action import ActionServer
+from rclpy.action.server import ServerGoalHandle
+from robot_interfaces.action import CountUntil
+
+class CountUntilServerNode(Node):
+	def __init__(self):
+		super().__init__("count_until_server")
+		self.count_until_server_ = ActionServer(
+		self,
+		CountUntil,
+		"count_until",
+		execute_callback=self.execute_callback)
+	
+	def execute_callback(self, goal_handle: ServerGoalHandle):
+		# Get request from goal
+		target_number = goal_handle.request.target_number
+		period = goal_handle.request.period
+		
+		# Execute the action
+		self.get_logger().info("Executing the goal")
+		counter = 0
+		for i in range(target_number):
+			counter += 1
+			self.get_logger().info(str(counter))
+			time.sleep(period)
+		
+		# Once done, set goal final state
+		goal_handle.succeed()
+		  
+		# and send the result
+			result = CountUntil.Result()
+			result.reached_number
+			return result
+
+def main(args=None):
+	rclpy.init(args=args)
+	node = CountUntilServerNode()
+	rclpy.spin(node)
+	rclpy.shutdown()
+
+if __name__ == "__main__":
+	main()
+```
+
+
 # ros2_control
 
 ros2_controllers [github](https://github.com/ros-controls/ros2_controllers/tree/master)

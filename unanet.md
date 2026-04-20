@@ -1,59 +1,8 @@
-Mar 2
-- continued modifying the downdraft 3d design in fusion360
-- revised the generated urdf and mjcf of the downdraft 3d design
-- added the trossen arm into the pedestal inside mujoco
 
-Mar 3
-- continued modifying the downdraft 3d design in fusion360 (added the 2 lamps)
-- revised the generated urdf and mjcf of the downdraft 3d design
-- added the camera point of view for recording of episodes (cam_high and cam_D405)
-- created a custom task (picking up the red box)
-- created scene_joint and scene_mocap for downdraft
-- created ee_sim_env, scripted_policy, and sim_env scripts for downdraft
-
-Mar 4
-- revised the quaternion and position of the cam_high and cam_d405
-- created a new xml file for the followers
-- revised the ee_sim_env and scripted_policy scripts for the downdraft
-
-Mar 5
-- revised the ee_sim_env_downdraft,py, sim_env_downdraft.py, scripted_policy_downdraft.py, and scene_mocap_downdraft
-- set the left arm to stay at home position during the whole episode
-- set the right arm to detect the red box
-
-Mar 6
-- revised the scene_joint_downdraft.xml and scene_mocap_downdraft.xml
-- created a seperated xml for the followers without mocap 
-- updated the scripted policy of the downdraft successfully made the right arm to pick up the sample letter-size box in mujoco
-- adjusted the sample box size so the gripper can properly pick it up
-- started revising record_sim_episodes.py because when the sim_env of dowdraft is used, the right gripper failed to pick up the box
-
-Mar 9
-- revised the record_sim_episodes.py and sim_env_downdraft.py to successfully pick up the box
-- added another camera view (isometric)
-- replaced the vibration chute in the 3d design of downdraft for urdf using fusion360
-- added trajectories that command the arm that after picking up the box it will go to the front side of the cutter/spreader
-
-Mar 10
-- updated the vibration chute in the 3d design of the downdraft for mujoco using fusion360
-- updated the downdraft.xml (added the updated vibration chute)
-- revised the scripted_policy_downdraft.py, ee_sim_env_downdraft.py, and sim_env_downdraft.py
-- learn python course: type conversion, strings, formatted strings, string methods, arithmetic operations, operator precedence, if statements, logical operators, comparison operators, weigh converter program, while loops
-
-Mar 11
-- updated the generate_trajectory function scripted_policy_downdraft.py so that after picking up the box it will go to the mail cutter/spreader
-- updated the scripted_policy_downdraft.py, ee_sim_env_downdraft.py, and sim_env_downdraft.py
-- learn python course: building a guessing game
-
-Mar 12
-- updated the generate_trajectory function in scripted_policy_downdraft.py so that after picking up the box it will slide in front of the mail cutter from it's right side to its left side
-- updated the scripted_policy_downdraft.py, ee_sim_env_downdraft.py, and sim_env_downdraft.py
-- learn python course: building a guessing game, building a car game
-
-Mar 13
-- updated the generate_trajectory function in scripted_policy_downdraft.py so that after the box went from the cutter's right side to left side, the gripper will then placed it on the mail spreader(top of the mail housing)
-- updated the scripted_policy_downdraft.py, ee_sim_env_downdraft.py, and sim_env_downdraft.py
-- learn python course: building a car game, for loops, nested loops, lists, 2d lists, list methods, tuples
+**Boot VSCODE**
+```
+code --force-user-env --force-device-scale-factor=1
+```
 
 Mar 16
 - updated the scripted_policy_downdraft.py, ee_sim_env_downdraft.py, and sim_env_downdraft.py
@@ -133,10 +82,35 @@ April 10
 - pushed the recorded sample dataset to huggingface
 - started setting up the lerobot training inside runpod
 
-April 11
+April 13
 - explored trossen's lerobot integration (training)
 - continued setting up the lerobot training inside runpod
 - explored if val/loss is supported by lerobot
 - helped in reorganizing the hardware setup of the one pair of leader and follower
 - recorded sample dataset (20 episodes)
 - started training the recorded dataset inside runpod
+
+April 14
+- did an inference of the trained model from the dataset recorded on April 13 
+- helped in reorganizing the hardware setup of one pair of leader and follower arms - recorded new dataset (50 episodes) 
+- helped in fixing the ethernet (LAN) connection of the PC, wherein it can still read the robot arms 
+- merged the 20-episode dataset and the 30-episode dataset in huggingface 
+- trained the robot using the merged dataset 
+- executed an inference for the model trained on the merged dataset
+
+April 15
+- recorded another 50-episode teleoperation dataset 
+- trained an ML model using the recorded dataset 
+- performed a model inference using the trained model 
+- created an API for the ML model using Flask
+
+April 16
+- revised the model_api script for the API of the trained ML model
+- added inference/logs on the model API script
+- revised the API script such that the model inference operation will also stop whenever there is a CTRL+C on the API terminal
+
+April 17
+- revised the flask api scripts for the trained ML model of trossen arms such that it is clean and organized
+- setup the new laptop assigned to me
+- install ros2
+- learn C++ on udemy: Using the command-line interface
