@@ -228,10 +228,10 @@ If encountered `FAILED TO CONNECT TO MONGODB MongoError: Authentication failed.`
 	- dash `-` if single value, colon `:`for key value pairs
 
 
-`docker-compose up` - building and pulling images then starting the container
-`docker-compose up -d` - in detached mode
-`docker-compose down` - stop the container; does not delete the created volume
-`docker-compose down -v` need to add -v flag to also remove the volume
+`docker compose up` - building and pulling images then starting the container
+`docker compose up -d` - in detached mode
+`docker compose down` - stop the container; does not delete the created volume
+`docker compose down -v` need to add -v flag to also remove the volume
 
 `depends_on` in yaml is specifying which container the current container will be depended to
 
@@ -243,9 +243,9 @@ for `-it`. write `stdin_open: true` and `tty: true`
 `docker exec` command
 - allows us to execute certain commands inside a running container besides the default command, this container executes (without interrupting the default command which starts when the container starts)
 
-`docker-compose run`
+`docker compose run`
 - allows us to run a single service in a yaml file, in case we have a multiple service, by the service name
-- Ex. `docker-compose run npm init`
+- Ex. `docker compose run npm init`
 - there's no `docker-compose up/down` in `docker-compose run`
 	- you can add `-rm` Ex: `docker-compose run --rm npm init`
 

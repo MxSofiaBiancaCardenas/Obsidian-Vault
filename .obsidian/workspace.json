@@ -50,7 +50,7 @@
             }
           },
           {
-            "id": "df24927fc65195b4",
+            "id": "5a65aa15dffbb6b6",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -63,8 +63,7 @@
               "title": "ROS (ROS 2)"
             }
           }
-        ],
-        "currentTab": 2
+        ]
       }
     ],
     "direction": "vertical"
@@ -96,7 +95,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "venv",
+                "query": "service call",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -214,18 +213,19 @@
       "obsidian-excalidraw-plugin:New drawing": false
     }
   },
-  "active": "fece28337a21ba6c",
+  "active": "6fc44c0563e05dc8",
   "lastOpenFiles": [
     "ROS (ROS 2).md",
-    "ROS2 Action and ros2_control.md",
-    "Tasks.md",
     "unanet.md",
-    "ROS2 Trossen.md",
-    "Runpod.md",
-    "ROS2 Moveit | TF | URDF | RViz.md",
-    "Trossen Lerobot.md",
+    "ROS2 Action and ros2_control.md",
     "Dockerizing.md",
     "Docker.md",
+    "Runpod.md",
+    "LLM Course.canvas",
+    "ROS2 Trossen.md",
+    "Tasks.md",
+    "ROS2 Moveit | TF | URDF | RViz.md",
+    "Trossen Lerobot.md",
     "Trossen Isaac (using runpod).md",
     "Trossen Isaac.md",
     "Trossen Mujoco.md",
@@ -241,7 +241,6 @@
     "Current State of Robot Arts Research.md",
     "Jetson Orin Nano.md",
     "Lerobot.md",
-    "Untitled.md",
     "Pasted image 20260102080618.png",
     "Pasted image 20251119145716.png",
     "Pasted image 20251120144753.png",

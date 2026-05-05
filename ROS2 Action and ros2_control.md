@@ -1,4 +1,4 @@
-# ROS 2 Action 
+ # ROS 2 Action 
 
 ## Python
 ### Create an Action Definition
@@ -124,9 +124,102 @@ if __name__ == "__main__":
 ```
 
 
+### Create Action Client
+Create your script inside ros2_ws/src/actions_py/actions_py/ 
+```
+touch count_until_server.py
+```
+
+Make it executable
+```
+chmod +x count_until_server.py
+```
+
+
+Sample Client script
+```
+#!/usr/bin/env python3
+import rclpy
+from rclpy.node import Node
+from rclpy.action import ActionClient
+from robot_interfaces.action import CountUntil
+
+class CountUntilClientNode(Node):
+def __init__(self):
+	super().__init__("count_until_client")
+	self.count_until_client_ = ActionClient(self, CountUntil, "count_until")
+	
+def send_goal(self, target_number, period):
+	# Wait for the server
+	self.count_until_client_.wait_for_server()
+	
+	# Create a goal
+	goal = CountUntil.Goal()
+	goal.target_number = target_number
+	goal.period = period
+
+	# Send the goal
+	self.get_logger().info("Sending goal")
+	self.count_until_client_.send_goal_async(goal)
+
+def main(args=None):
+	rclpy.init(args=args)
+	node = CountUntilClientNode()
+	node.send_goal(6, 1.0)
+	rclpy.spin(node)
+	rclpy.shutdown()
+
+if __name__ == "__main__":
+	main()
+```
+
+### ROS2 Action Commands
+To see list of actions
+```
+ros2 action list
+```
+
+To see the info of an action
+```
+ros2 action info /action_name
+```
+
+To see hidden topics
+```
+ros2 topic list --include-hidden-topics
+```
+
+To see hidden services
+```
+ros2 service list --include-hidden-services
+```
+
+To see the list of actions with their interfaces
+```
+ros2 action list -t
+```
+
+Send goal through command terminal
+```
+ros2 action send_goal /count_until robot_interfaces/action/CountUntil "{target_number: 4, period: 1.3}"
+```
+with feedback
+```
+ros2 action send_goal /count_until robot_interfaces/action/CountUntil "{target_number: 4, period: 1.3}"
+```
+
+
+
+
 # ros2_control
 
 ros2_controllers [github](https://github.com/ros-controls/ros2_controllers/tree/master)
+
+## Installation
+```
+sudo apt install ros-jazzy-ros2-control ros-jazzy-ros2-controllers
+```
+
 
 Create a separate xacro file to declare the ros2_control tags (Add a ros2_control tag in URDF)
 Sample:

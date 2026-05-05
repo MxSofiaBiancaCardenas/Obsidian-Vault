@@ -1,56 +1,7 @@
-
 **Boot VSCODE**
 ```
 code --force-user-env --force-device-scale-factor=1
 ```
-
-Mar 16
-- updated the scripted_policy_downdraft.py, ee_sim_env_downdraft.py, and sim_env_downdraft.py
-- updated the generate_trajectory function in scripted_policy_downdraft.py so that after the box was placed on top of the mail spreader, the left gripper will now detect it and pick it up
-- debug scripted_policy to determine the box pos when it is on top of the mail spreader
-- learn moveit on udemy: setup and installation
-
-Mar 17
-- helped in reorganizing the components in the downdraft
-- updated the downdraft.xml, follower.xml, follower_mocap.downdraft, scene_joint_downdraft.xml, scene_mocap_downdraft.xml
-- integrated the suction cup assembly to the right follower
-
-Mar 18
-- added the lights and camera in the latest downdraft 3d model using fusion360
-- integrated the suction cup in right follower arm (in xml)
-- changed the orientation of the gripper of right follower arm
-- changed the home position of the follower arms
-
-Mar 19
-- helped in researching about how artly ai did their robot training and collection of data
-- revised the scene_joint_downdraft.xml, scene_mocap_downdraft.xml, follower.xml, follower_mocap.xml, downdraft.xml so that the changed home position of the follower arms will show
-- revised the ee_sim_env.py, sim_env.py, constants.py, and scripted_policy.py
-
-Mar 20 (half day)
-- learn moveit on udemy: setup and installation; Create a description package; Create and setup the URDF; Recap of the process to add links together; Activity 1
-
-Mar 23
-- learn moveit on udemy: Activity 1; Improve the URDF with xacro; Create a launch file to display the robot; Activity 2; Run the moveit setup assistant; Files overview; Start the moveit demo launch file; Create a URDF for a gripper
-- changed the mail spreader with the updated design
-- updated the downdraft.xml (integrated the new mail spreader design)
-
-Mar 24
-- learn moveit on udemy: Connect the gripper to the arm; Activity 3; Create & set up the bringup package; Start everything from the terminal; Activity 4; Make the arm move with moveit C++ api; Joint & pose goal(c++); Cartesian path
-
-Mar 25
-- learn moveit on udemy: Cartesian path; Integrate c++ API inside an OOP node(setup); Integrate c++ API inside an OOP node(methods); Add a topic subscriber;  Activity 5; Make the arm move using moveit python api
-
-Mar 26
-- learn moveit on udemy: Make the arm move using moveit python api; Integrate the python api inside an OOP node; Add topic subscribers; Connect moveit to hardware; ros2_control recap
-- learn ros2_control on udemy: Intro; Why ros2_control, Hardware we will use; hardware used; installation & setup; How ros2_control works; Starting code; Add a ros2_control tag in URDF; Add a controller config
-
-Mar 27 
-- learn ros2_control on udemy: Add a controller config (joint state broadcaster & diff drive controller); Start everything from the terminal; Launch file for ros2_control; ros2_control command line, debugging, & recap
-- learn c++ on udemy: Why learn c++; Modern c++ & c++ standard; How does all this work
-
-Mar 31 (half-day)
-- completed the onboarding checklist
-- learn c++ on udemy: Installation & setup; Installing codelite; Configuring codelite; Creating a default codelite project template; Using the command line interface; Using web-based c++ compiler; using the included source code course resources; Curriculum overview
 
 April 1
 - learn moveit on udemy: my_robot_hardware package overview; Use the hardware interface in the URDF; Switch b/w real robot & mock component; What to do next; Bonus lecture
@@ -114,3 +65,60 @@ April 17
 - setup the new laptop assigned to me
 - install ros2
 - learn C++ on udemy: Using the command-line interface
+
+April 20
+- Continued setting up ROS2 workspace in the newly allocated company laptop
+- Created a ROS2 Action package for the trained trossen arm AI model
+- Reviewed how to create a ROS2 Action Server
+- Troubleshoot the LAN connection of the Trossen Robot Arms
+
+April 21
+- Setup the Trossen’s ROS2 Integration
+- Created a ROS2 Action Server python script for the Trossen Arm AI integrated with Flask API
+- Created a ROS2 Action Client python script for the Trossen Arm AI integrated with Flask API
+- Continued troubleshooting the LAN connection of the Trossen Robot Arms
+
+April 22
+- Setup the newly allocated laptop
+- Install and setup ROS2 Jazzy
+- Troubleshoot the Action Server and Client python scripts for the Trossen Arm AI integrated with Flask API
+- Modify the model_inference script from flask_inference workspace
+
+April 23
+- revise the action server and client python script for Trossen Arm AI integrated with Flask API
+- revise the model inference api scripts
+
+April 24
+- revise the action server and client python script for Trossen Arm AI integrated with Flask API
+- revise the model inference api scripts
+
+April 27
+- Continued setting up the docker in the current assigned laptop
+- Dockerize the flask_inference workspace
+- Test the dockerize flask_inference in the actual hardware setup
+
+April 28
+- Troubleshoot the the dockerize flask_inference workspace
+- Helped in reorganizing the hardware setup
+- Helped in brainstorming for the camera mounting
+- Helped in changing the coordinates of the suction cup end effector in move it
+
+April 29
+- Helped in revising the coordinates of the right arm in hardware setup and ros simulation
+- Started creating the action package for the suction and pressure sensor
+
+April 30
+- Continued creating the action package for the suction and pressure sensor
+- Understand the arduino code of the motor and pressure sensor for suction
+- Helped in brainstorming for the sequence of the whole downdraft process
+
+May 4
+- Continued creating the action package for the suction and pressure sensor
+- Added another camera on the hardware setup
+- Helped in revising the sequence of the downdraft
+- Helped in revising the pipeline of the ROS workspace
+
+May 5
+- Completed creating action package for the suction and pressure sensor of mail spreader
+- Helped in setting up the hardware for recording/training
+- Helped in clarifying the pipeline for the sequence and ros node connections

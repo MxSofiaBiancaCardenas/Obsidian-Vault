@@ -258,7 +258,7 @@ ros2 bag record -o <foldername> -a
 - verb
 - Service is a client/server system
 - either synchronous or asynchronous
-- one message type for Request, one message type for Response
+- **Request-Response** one message type for Request, one message type for Response
 - can be written in Python, C++, ... directly inside ROS nodes
 - a service server can only exist once, but can have many clients
 - defined by *Name* (ex. `/reset_number_count`), and an *Interface based on Service definition* (ex. `example_interfaces/srv/SetBool`) which contains one message definition for the request and on message definition for the response
@@ -386,6 +386,17 @@ ros2_ws/src/robot_interfaces$ mkdir srv
 # Example
 ros2_ws/src/robot_interfaces/srv$ touch ComputeRectangleArea.srv
 ```
+
+Sample custom srv interface
+```
+# Request
+bool move_robot
+bool go_home
+---
+# Response
+bool success
+```
+- you can have a Request and no Response
 
 - Then build the package using colcon build
 ```

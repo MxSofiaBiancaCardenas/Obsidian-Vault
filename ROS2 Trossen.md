@@ -49,3 +49,42 @@
 ```
 source ~/ros2_tr_ws/install/setup.bash
 ```
+
+
+modify interface.cpp
+```
+# Old
+CallbackReturn
+TrossenArmHardwareInterface::on_init(const hardware_interface::HardwareInfo & info)
+{
+	if (hardware_interface::SystemInterface::on_init(info) != CallbackReturn::SUCCESS) {
+	return CallbackReturn::ERROR;
+}
+```
+```
+# New
+CallbackReturn
+TrossenArmHardwareInterface::on_init(const hardware_interface::HardwareComponentInterfaceParams & params)
+{
+	if (hardware_interface::SystemInterface::on_init(params) != CallbackReturn::SUCCESS) {
+	return CallbackReturn::ERROR;
+}
+const hardware_interface::HardwareInfo & info = params.hardware_info;
+```
+
+modify interface.hpp
+```
+# Comment out
+// Logger
+// static rclcpp::Logger get_logger()
+// {
+// return rclcpp::get_logger("trossen_arm_hardware");
+// }
+```
+```
+# Old
+CallbackReturn on_init(const HardwareInfo & info) override;
+
+# New
+CallbackReturn on_init(const hardware_interface::HardwareComponentInterfaceParams & params) override;
+```
